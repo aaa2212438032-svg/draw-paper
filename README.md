@@ -46,7 +46,7 @@
 
 ### Option 1: Install as an AI Agent Skill (`draw-paper`)
 ```bash
-git clone https://github.com/aaa2212438032-svg/nature-figure-design.git /tmp/draw-paper
+git clone https://github.com/aaa2212438032-svg/draw-paper.git /tmp/draw-paper
 mkdir -p ~/.agents/skills
 cp -r /tmp/draw-paper/skills/draw-paper ~/.agents/skills/draw-paper
 ```
