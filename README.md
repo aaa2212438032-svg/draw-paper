@@ -1,57 +1,106 @@
-# nature-figure-design
+# Draw Paper
 
-A modular Agent Skill for designing and generating publication-grade academic paper figures (*Nature*, *Science*, *Cell*, *Nature Machine Intelligence*, and CAS Zone 1 journals).
+**Publication-grade academic figure library & unified AI Agent Skill (`draw-paper`) for STEM and Humanities & Social Sciences.**
 
-## Discipline Modules
+面向全学科（理工科 / 自然科学 + 人文社科）的顶刊论文配图库与标准 AI Agent Skill：既方便**人类研究者逛画廊、直接复制模板改数据**，也支持 **AI Agent 一键安装调用**。
 
-| Module | Status | Specification | Examples |
-| :--- | :--- | :--- | :--- |
-| **STEM / Natural Sciences & Engineering** | ✅ Encapsulated (`v0.1.0-stem`) | [references/stem-natural-sciences.md](references/stem-natural-sciences.md) | [examples/stem_ai_paper/](examples/stem_ai_paper/) |
-| **Humanities & Social Sciences (HSS)** | 🚧 Next milestone | *In design* | *Coming soon* |
+---
 
-## Core Principles (`v0.1.0-stem`)
+## Dual-Track Selection Matrix / 双轨选型矩阵
 
-- **85 / 10 / 5 Pure-White Editorial System (Nordic Slate & Terracotta)** — 85% pure-white negative space (`#FFFFFF`), 10% structural slate (`#243B53` / `#486581` / `#8FA3B5`), and 5% surgical terracotta focal accent (`#C85A3F`).
-- **3D Matte Ceramic + 2D Vector Hybrid Pipeline** — Zero-text Blender / Cinema 4D matte ceramic 3D renders seamlessly blended onto `#FFFFFF` with `0.46 pt` vector Arial callouts, paired with precision `matplotlib` / `seaborn` statistical panels.
-- **Zero-Box / Anti-Flowchart Law** — Replaces "text-in-a-box" AI flowcharts with domain-native geometric primitives (token vector strips, attention-chord planes, Poincaré disks, SwiGLU hourglass silhouettes, logit spectra) and borderless aligned margin typography.
-- **Slim Proportions & Mandatory Pixel Audit** — Slim ablation bars (`height=0.34–0.40`) with unobstructed error bars, zero-redundancy upper/lower correlation matrices, and a mandatory high-resolution visual audit before delivery.
+| Track | Discipline / Target Journals | Aesthetic & Typography | Core Spec | Templates |
+| :--- | :--- | :--- | :--- | :--- |
+| **Track A (STEM)** | *Nature*, *Science*, *Cell*, *NMI*, IEEE, CAS Zone 1 | 85/10/5 pure-white Nordic Slate & Terracotta; Arial/Helvetica; 3D matte ceramic + 2D vector hybrid; Zero-Box schematics | [track-a-stem-nature.md](skills/draw-paper/references/track-a-stem-nature.md) | [templates/stem/](templates/stem/) |
+| **Track B-1 (HSS TikZ)** | *AER*, *JPART*, *APSR*, *Psych Methods*, 《管理世界》, 《经济研究》 | Academic Navy & Burgundy; de-carded pure typeset; 7 Arrow Iron Laws; Chinese 黑宋混排; exact 1:1 cm width | [track-b-hss-tikz.md](skills/draw-paper/references/track-b-hss-tikz.md) | [hss-tikz-en/](templates/hss-tikz-en/) · [hss-tikz-zh/](templates/hss-tikz-zh/) |
+| **Track B-2 (HSS Empirical)** | *AER*, *QJE*, *AMJ*, *APSR*, CSSCI empirical papers | `STIXGeneral` serif; `0.55 pt` open L-axes; DID, RDD, heterogeneity forest, Interflex moderation | [track-b-hss-empirical.md](skills/draw-paper/references/track-b-hss-empirical.md) | [templates/hss-empirical/](templates/hss-empirical/) |
 
-## Visual Showcase (`v0.1.0-stem` — AI Paper Reference Suite)
+---
 
-### Figure 1 — 3D Matte Ceramic Cutaway + 2D Spatial Field + Scaling + Raincloud
-![Figure 1](examples/stem_ai_paper/fig1_hybrid_mechanism_validation.png)
+## Visual Gallery / 成品视觉画廊
 
-### Figure 2 — Zero-Box Geometric Architecture + *Nature Reviews* Paradigm Taxonomy
-![Figure 2](examples/stem_ai_paper/fig2_architecture_taxonomy.png)
+### Track A — STEM / Natural Sciences (`gallery/stem/`)
 
-### Figure 3 — Slim Component Ablation + Zero-Redundancy Hybrid Correlation Matrix
-![Figure 3](examples/stem_ai_paper/fig3_ablation_correlation.png)
+| Figure 1: 3D Matte + 2D Spatial + Scaling + Raincloud | Figure 2: Zero-Box Architecture + Calibrated Taxonomy |
+| :---: | :---: |
+| ![STEM Figure 1](gallery/stem/fig1_hybrid_mechanism_validation.png) | ![STEM Figure 2](gallery/stem/fig2_architecture_taxonomy.png) |
 
-## Repository Structure
+| Figure 3: Slim Ablation Bars + Zero-Redundancy Hybrid Correlation Matrix |
+| :---: |
+| ![STEM Figure 3](gallery/stem/fig3_ablation_correlation.png) |
 
-```text
-nature-figure-design/
-├── SKILL.md                                  # Core skill entry & discipline router
-├── README.md                                 # Documentation & visual showcase
-├── LICENSE                                   # MIT License
-├── references/
-│   └── stem-natural-sciences.md              # Encapsulated STEM v0.1.0 specification
-└── examples/
-    └── stem_ai_paper/                        # Reproducible AI paper figure suite
-        ├── assets/panel_a_3d_matte.jpg
-        ├── fig1_hybrid_mechanism_validation.py / .png
-        ├── fig2_architecture_taxonomy.py / .png
-        └── fig3_ablation_correlation.py / .png
+### Track B — Humanities & Social Sciences Empirical (`gallery/hss/`, 400 DPI)
+
+| Staggered DID Event Study (`AER`) | Sharp RDD Binscatter (`QJE`) |
+| :---: | :---: |
+| ![DID Event Study](gallery/hss/did_event_study.png) | ![RDD Binscatter](gallery/hss/rdd_binscatter.png) |
+
+| Subgroup Heterogeneity Forest Plot (`AMJ`) | Interflex Marginal-Effect Moderation (`APSR`) |
+| :---: | :---: |
+| ![Heterogeneity Forest](gallery/hss/heterogeneity_forest.png) | ![Interflex Moderation](gallery/hss/interflex_moderation.png) |
+
+> Track B-1 **TikZ/LaTeX Conceptual Templates** (`AER`, `JPART`, `APSR DAG`, `MSEM`, `CLD`, `Process Tracing`, 《管理世界》16 cm 黑宋混排, 复杂长文本有调节的中介图) are ready to compile under [`templates/hss-tikz-en/`](templates/hss-tikz-en/) and [`templates/hss-tikz-zh/`](templates/hss-tikz-zh/) using [`scripts/compile_tikz.py`](skills/draw-paper/scripts/compile_tikz.py).
+
+---
+
+## 1-Minute Installation / 1 分钟安装指南
+
+### Option 1: Install as an AI Agent Skill (`draw-paper`)
+```bash
+git clone https://github.com/aaa2212438032-svg/nature-figure-design.git /tmp/draw-paper
+mkdir -p ~/.agents/skills
+cp -r /tmp/draw-paper/skills/draw-paper ~/.agents/skills/draw-paper
 ```
 
-## Installation
-
-Clone this repository into your agent's skills directory (for example, `~/.agents/skills/nature-figure-design/`):
-
+### Option 2: Use Standalone Templates & CLI Tools (Human Researchers)
 ```bash
-git clone https://github.com/aaa2212438032-svg/nature-figure-design.git ~/.agents/skills/nature-figure-design
+# Run an empirical HSS template (outputs 400 DPI PNG)
+python templates/hss-empirical/did_event_study.py
+
+# Compile a TikZ mechanism diagram to 400 DPI tight-trimmed PNG (requires TeX Live/MiKTeX + Poppler)
+python skills/draw-paper/scripts/compile_tikz.py templates/hss-tikz-zh/management_world_16cm.tex --engine xelatex --dpi 400
+
+# Audit PNG DPI, physical column width, edge whiteness, and grayscale contrast
+python skills/draw-paper/scripts/audit_figure.py gallery/hss/did_event_study.png --journal AER --mode single
+```
+
+---
+
+## Repository Structure / 仓库结构
+
+```text
+draw-paper/
+├── README.md
+├── LICENSE
+├── .gitignore
+├── skills/
+│   └── draw-paper/
+│       ├── SKILL.md
+│       ├── references/
+│       │   ├── track-a-stem-nature.md
+│       │   ├── track-b-hss-tikz.md
+│       │   └── track-b-hss-empirical.md
+│       ├── assets/
+│       │   ├── tikz_arrows.sty
+│       │   ├── palettes.py
+│       │   ├── nature_stem.mplstyle
+│       │   ├── hss_print.mplstyle
+│       │   └── journal_profiles.json
+│       └── scripts/
+│           ├── compile_tikz.py
+│           └── audit_figure.py
+├── templates/
+│   ├── stem/
+│   ├── hss-tikz-en/
+│   ├── hss-tikz-zh/
+│   └── hss-empirical/
+├── gallery/
+│   ├── stem/
+│   └── hss/
+└── .github/
+    └── workflows/
+        └── validate-repo.yml
 ```
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+Released under the [MIT License](LICENSE).

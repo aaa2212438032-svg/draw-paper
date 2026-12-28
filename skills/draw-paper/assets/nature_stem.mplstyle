@@ -1,0 +1,31 @@
+# Draw Paper - Track A (STEM / Nature / Science / Cell) matplotlib style
+font.family: sans-serif
+font.sans-serif: Arial, Helvetica, DejaVu Sans
+font.size: 6.5
+
+axes.facecolor: FFFFFF
+axes.edgecolor: 243B53
+axes.linewidth: 0.50
+axes.spines.top: False
+axes.spines.right: False
+axes.labelsize: 6.5
+axes.titlesize: 7.2
+axes.titleweight: bold
+axes.grid: False
+
+xtick.color: 1F2933
+ytick.color: 1F2933
+xtick.major.width: 0.50
+ytick.major.width: 0.50
+xtick.major.size: 2.5
+ytick.major.size: 2.5
+xtick.labelsize: 6.0
+ytick.labelsize: 6.0
+
+text.color: 1F2933
+figure.facecolor: FFFFFF
+savefig.facecolor: FFFFFF
+savefig.dpi: 400
+svg.fonttype: none
+pdf.fonttype: 42
+legend.frameon: False

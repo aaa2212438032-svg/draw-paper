@@ -1,0 +1,41 @@
+% AER Pure-Typeset Institutional Mechanism Flow (14.0 cm print width)
+% Compile with: python skills/draw-paper/scripts/compile_tikz.py templates/hss-tikz-en/aer_pure_typeset.tex
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{tikz_arrows}
+\usepackage{newtxtext,newtxmath}
+
+\begin{document}
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  ruleBox/.style={
+    rectangle,
+    minimum width=3.1cm,
+    inner xsep=4pt,
+    inner ysep=5pt,
+    align=center,
+    text=dpCharcoal,
+    font=\footnotesize
+  }
+]
+  % Nodes (pure-typeset: top & bottom hairline rules only, zero heavy side borders)
+  \node[ruleBox] (shock) at (0, 0) {\textbf{Policy Shock}\\{\scriptsize\color{dpMuted} Exogenous tariff\\reform ($t = 0$)}};
+  \node[ruleBox] (realloc) at (4.4, 0) {\textbf{Factor Reallocation}\\{\scriptsize\color{dpMuted} Capital \& labor\\across sectors}};
+  \node[ruleBox] (prod) at (8.8, 0) {\textbf{Aggregate TFP}\\{\scriptsize\color{dpMuted} Firm-level output\\dispersion ($\sigma^2$)}};
+  \node[ruleBox] (wedge) at (4.4, -2.05) {\textbf{Credit Frictions}\\{\scriptsize\color{dpMuted} Collateral constraint\\wedge ($\tau_i$)}};
+
+  \foreach \n in {shock, realloc, prod, wedge} {
+    \draw[dpNavy, line width=0.8pt] (\n.north west) -- (\n.north east);
+    \draw[dpHairline, line width=0.5pt] (\n.south west) -- (\n.south east);
+  }
+
+  % Arrows enforcing the Seven Iron Laws
+  \draw[dpArrowFocal] (shock.east) -- node[dpPathLabel, above=2pt]{$\beta_1 > 0$} (realloc.west);
+  \draw[dpArrow] (realloc.east) -- node[dpPathLabel, above=2pt]{$\beta_2 > 0$} (prod.west);
+  \draw[dpArrowDashed] (wedge.north) -- node[dpPathLabel, right=2pt]{Attenuates ($\gamma < 0$)} (realloc.south);
+  \draw[dpArrowDotted] (shock.south) |- ([yshift=0pt]wedge.west) node[dpPathLabel, pos=0.72, below=2pt]{Liquidity channel};
+
+  % Quiet top header rule (14.0 cm span reference)
+  \node[anchor=west, font=\small\bfseries, text=dpCharcoal] at (-1.55, 1.05) {Institutional Mechanism: Trade Shock, Frictions, and Productivity};
+  \draw[dpNavy, line width=0.6pt] (-1.55, 0.80) -- (10.35, 0.80);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,38 @@
+% Psychological Methods Multilevel Structural Equation Model (MSEM)
+% Compile with: python skills/draw-paper/scripts/compile_tikz.py templates/hss-tikz-en/psych_msem.tex
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{tikz_arrows}
+\usepackage{newtxtext,newtxmath}
+
+\begin{document}
+\begin{tikzpicture}[
+  x=1.0cm, y=1.0cm,
+  obs/.style={rectangle, draw=dpNavy, line width=0.55pt, fill=white, minimum width=1.9cm, minimum height=0.72cm, font=\footnotesize},
+  lat/.style={ellipse, draw=dpNavy, line width=0.6pt, fill=white, minimum width=1.9cm, minimum height=0.78cm, font=\footnotesize}
+]
+  % Level separator
+  \draw[dpHairline, line width=0.75pt, dashed] (-1.6, 0) -- (9.0, 0);
+  \node[anchor=west, font=\scriptsize\bfseries, text=dpSlate] at (-1.55, 0.30) {Between-cluster (Level 2: Organization)};
+  \node[anchor=west, font=\scriptsize\bfseries, text=dpSlate] at (-1.55, -0.30) {Within-cluster (Level 1: Individual)};
+
+  % Between level
+  \node[obs] (W) at (0, 1.45) {Climate ($W_j$)};
+  \node[lat] (MB) at (3.7, 1.45) {Norms ($M_j$)};
+  \node[lat, draw=dpBurgundy] (YB) at (7.4, 1.45) {Outcome ($Y_j$)};
+  \draw[dpArrow] (W.east) -- node[dpPathLabel, above=1.5pt]{$a_B$} (MB.west);
+  \draw[dpArrowFocal] (MB.east) -- node[dpPathLabel, above=1.5pt]{$b_B$} (YB.west);
+  \draw[dpArrowDashed] (W.north) to[bend left=18] node[dpPathLabel, above=1pt]{$c'_B$} (YB.north);
+
+  % Within level
+  \node[obs] (X) at (0, -1.45) {Autonomy ($X_{ij}$)};
+  \node[obs] (MW) at (3.7, -1.45) {Affect ($M_{ij}$)};
+  \node[obs, draw=dpBurgundy] (YW) at (7.4, -1.45) {Outcome ($Y_{ij}$)};
+  \draw[dpArrow] (X.east) -- node[dpPathLabel, below=1.5pt]{$a_W$} (MW.west);
+  \draw[dpArrowFocal] (MW.east) -- node[dpPathLabel, below=1.5pt]{$b_W$} (YW.west);
+  \draw[dpArrowDashed] (X.south) to[bend right=18] node[dpPathLabel, below=1pt]{$c'_W$} (YW.south);
+
+  % Random intercept cross-level links
+  \draw[dpArrowDotted] (MB.south) -- (MW.north);
+  \draw[dpArrowDotted] (YB.south) -- (YW.north);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,32 @@
+# Draw Paper - Track B-2 (HSS Empirical / AER / QJE / AMJ / APSR) matplotlib style
+font.family: serif
+font.serif: STIXGeneral, Times New Roman, DejaVu Serif
+mathtext.fontset: stix
+font.size: 8.5
+
+axes.facecolor: FFFFFF
+axes.edgecolor: 22252A
+axes.linewidth: 0.55
+axes.spines.top: False
+axes.spines.right: False
+axes.labelsize: 8.5
+axes.titlesize: 9.2
+axes.titleweight: bold
+axes.grid: False
+
+xtick.color: 22252A
+ytick.color: 22252A
+xtick.major.width: 0.55
+ytick.major.width: 0.55
+xtick.major.size: 3.0
+ytick.major.size: 3.0
+xtick.labelsize: 7.8
+ytick.labelsize: 7.8
+
+text.color: 22252A
+figure.facecolor: FFFFFF
+savefig.facecolor: FFFFFF
+savefig.dpi: 400
+svg.fonttype: none
+pdf.fonttype: 42
+legend.frameon: False

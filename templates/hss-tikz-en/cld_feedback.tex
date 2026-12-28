@@ -1,0 +1,28 @@
+% Causal Loop Diagram (CLD) with Reinforcing (R1) and Balancing (B1) Loops
+% Compile with: python skills/draw-paper/scripts/compile_tikz.py templates/hss-tikz-en/cld_feedback.tex
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{tikz_arrows}
+\usepackage{newtxtext,newtxmath}
+
+\begin{document}
+\begin{tikzpicture}[
+  x=1.0cm, y=1.0cm,
+  varNode/.style={align=center, font=\footnotesize\bfseries, text=dpCharcoal, inner sep=3pt}
+]
+  \node[varNode] (adopt) at (0, 0) {Platform\\Adoption};
+  \node[varNode] (data)  at (3.2, 1.8) {Data\\Density};
+  \node[varNode] (qual)  at (6.4, 0) {Match\\Quality};
+  \node[varNode, text=dpBurgundy] (cong) at (3.2, -1.9) {Congestion \&\\Privacy Risk};
+
+  % Reinforcing loop R1
+  \draw[dpArrow] (adopt.north east) to[bend left=18] node[dpPathLabel, above left=0pt]{$+$} (data.west);
+  \draw[dpArrow] (data.east) to[bend left=18] node[dpPathLabel, above right=0pt]{$+$} (qual.north west);
+  \draw[dpArrow] (qual.west) -- node[dpPathLabel, above=1.5pt]{$+$} (adopt.east);
+  \node[font=\scriptsize\bfseries, text=dpNavy] at (3.2, 0.78) {R1 (Reinforcing)};
+
+  % Balancing loop B1
+  \draw[dpArrowFocal] (adopt.south east) to[bend right=18] node[dpPathLabel, below left=0pt]{$+$} (cong.west);
+  \draw[dpArrowFocal] (cong.east) to[bend right=18] node[dpPathLabel, below right=0pt]{$-$} (qual.south west);
+  \node[font=\scriptsize\bfseries, text=dpBurgundy] at (3.2, -0.82) {B1 (Balancing)};
+\end{tikzpicture}
+\end{document}

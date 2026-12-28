@@ -1,0 +1,42 @@
+% 中文社科复杂长文本有调节的中介效应图（16.0 cm 满栏宽，黑宋混排）
+% Compile with: python skills/draw-paper/scripts/compile_tikz.py templates/hss-tikz-zh/complex_moderated_mediation.tex --engine xelatex
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[UTF8,fontset=windows]{ctex}
+\usepackage{tikz_arrows}
+
+\newcommand{\hTitle}[1]{\textsf{\textbf{#1}}}
+\newcommand{\sBody}[1]{\textrm{#1}}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm, y=1cm]
+  \linespread{1.18}\selectfont
+  % Core triangle nodes (fixed text width prevents dirty overflow)
+  \node[dpCleanNode, text width=3.6cm] (X) at (0, 0) {
+    \hTitle{\footnotesize 数字化转型强度 ($X$)}\\[2pt]
+    {\scriptsize\sBody{底层架构升级、业务流程\\在线化与数据中台投入}}
+  };
+  \node[dpCleanNode, draw=dpBurgundy, text width=4.0cm] (M) at (5.6, 2.3) {
+    \hTitle{\footnotesize\color{dpBurgundy} 供应链韧性 ($M$)}\\[2pt]
+    {\scriptsize\sBody{断链预警响应速度、替代\\供应商切换与库存弹性}}
+  };
+  \node[dpCleanNode, text width=3.6cm] (Y) at (11.2, 0) {
+    \hTitle{\footnotesize 企业市场价值 ($Y$)}\\[2pt]
+    {\scriptsize\sBody{托宾 $Q$ 值、长期超额回报\\与行业竞争护城河}}
+  };
+
+  % Moderator node positioned cleanly without colliding diagonal paths
+  \node[dpCleanNode, draw=dpSlate, dashed, text width=4.1cm] (W) at (5.6, -1.75) {
+    \hTitle{\footnotesize\color{dpSlate} 制度环境与产权保护 ($W$)}\\[2pt]
+    {\scriptsize\sBody{知识产权执法强度、营商环境\\指数及行业竞争激烈程度}}
+  };
+
+  % Arrows (Zero-gap anchors, labels wrapped in white mask)
+  \draw[dpArrowFocal] (X.north) |- node[dpPathLabel, pos=0.68, above=1.5pt]{$H_1\ (+)$} (M.west);
+  \draw[dpArrowFocal] (M.east) -| node[dpPathLabel, pos=0.32, above=1.5pt]{$H_2\ (+)$} (Y.north);
+  \draw[dpArrow] (X.east) -- node[dpPathLabel, above=1.5pt]{直接效应 $c'$} (Y.west);
+
+  % Moderation pointing directly to the midpoint of path X->Y and X->M
+  \draw[dpArrowDashed] (W.north) -- node[dpPathLabel, right=2pt]{调节 $H_3$} (5.6, 0.0);
+  \draw[dpArrowDotted] (W.north west) -| (2.0, 2.3) node[dpPathLabel, pos=0.35, left=1.5pt]{第一阶段调节 $H_4$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,30 @@
+% Process Tracing Causal Mechanism Sequence
+% Compile with: python skills/draw-paper/scripts/compile_tikz.py templates/hss-tikz-en/process_tracing.tex
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{tikz_arrows}
+\usepackage{newtxtext,newtxmath}
+
+\begin{document}
+\begin{tikzpicture}[x=1.0cm, y=1.0cm]
+  \node[dpCleanNode, text width=2.3cm, font=\scriptsize] (t0) at (0, 0) {\textbf{Antecedent $X$}\\Exogenous fiscal\\stress ($t_0$)};
+  \node[dpCleanNode, text width=2.3cm, font=\scriptsize] (m1) at (3.4, 0) {\textbf{Entity 1}\\Budget Coalition\\Mobilizes ($t_1$)};
+  \node[dpCleanNode, draw=dpBurgundy, text width=2.3cm, font=\scriptsize] (m2) at (6.8, 0) {\textbf{\color{dpBurgundy}Entity 2}\\Agenda Rule\\Reform ($t_2$)};
+  \node[dpCleanNode, text width=2.3cm, font=\scriptsize] (y)  at (10.2, 0) {\textbf{Outcome $Y$}\\Welfare Retrench-\\ment ($t_3$)};
+
+  \hblockarrow[fill=dpTintNavy, draw=dpNavy, line width=0.45pt]{1.28}{2.12}{0}{0.18}{0.38}{0.26}
+  \hblockarrow[fill=dpTintBurg, draw=dpBurgundy, line width=0.5pt]{4.68}{5.52}{0}{0.18}{0.38}{0.26}
+  \hblockarrow[fill=dpTintNavy, draw=dpNavy, line width=0.45pt]{8.08}{8.92}{0}{0.18}{0.38}{0.26}
+
+  % Empirical test annotations underneath
+  \node[anchor=north, font=\tiny, text=dpMuted, align=center] at (3.4, -0.78) {Hoop test:\\Archive minutes};
+  \node[anchor=north, font=\tiny, text=dpBurgundy, align=center] at (6.8, -0.78) {Smoking-gun test:\\Roll-call veto pivot};
+  \node[anchor=north, font=\tiny, text=dpMuted, align=center] at (10.2, -0.78) {Statutory change:\\FY2019 enacted};
+
+  % Timeline rail
+  \draw[dpHairline, line width=0.5pt] (-1.2, -1.55) -- (11.4, -1.55);
+  \foreach \x/\lbl in {0/$t_0$, 3.4/$t_1$, 6.8/$t_2$, 10.2/$t_3$} {
+    \draw[dpNavy, line width=0.5pt] (\x, -1.48) -- (\x, -1.62);
+    \node[anchor=north, font=\tiny, text=dpCharcoal] at (\x, -1.65) {\lbl};
+  }
+\end{tikzpicture}
+\end{document}

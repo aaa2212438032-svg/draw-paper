@@ -1,0 +1,97 @@
+% tikz_arrows.sty - Standardized editorial arrows & polygon block arrows for Draw Paper (Track B-1)
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{tikz_arrows}[2026/12/28 v1.0 Draw Paper TikZ Arrow Library]
+
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta, calc, positioning, shapes.geometric, fit, backgrounds}
+
+% Standardized editorial palette (Academic Navy)
+\definecolor{dpNavy}{HTML}{1B365D}
+\definecolor{dpSlate}{HTML}{4A6583}
+\definecolor{dpBurgundy}{HTML}{8C2D2E}
+\definecolor{dpCharcoal}{HTML}{22252A}
+\definecolor{dpMuted}{HTML}{5C6670}
+\definecolor{dpHairline}{HTML}{C7CDD6}
+\definecolor{dpTintNavy}{HTML}{F2F5F8}
+\definecolor{dpTintBurg}{HTML}{FAF2F2}
+
+% Unified arrow styles (Enforcing the Seven Arrow Iron Laws)
+\tikzset{
+  dpTip/.tip={Triangle[length=2.4mm, width=1.6mm]},
+  dpArrow/.style={
+    -{Triangle[length=2.4mm, width=1.6mm]},
+    line width=0.65pt,
+    draw=dpNavy,
+    shorten >=0pt,
+    shorten <=0pt
+  },
+  dpArrowFocal/.style={
+    -{Triangle[length=2.5mm, width=1.7mm]},
+    line width=0.85pt,
+    draw=dpBurgundy,
+    shorten >=0pt,
+    shorten <=0pt
+  },
+  dpArrowDashed/.style={
+    -{Triangle[length=2.2mm, width=1.5mm]},
+    line width=0.58pt,
+    draw=dpSlate,
+    dashed,
+    dash pattern=on 3pt off 2pt,
+    shorten >=0pt,
+    shorten <=0pt
+  },
+  dpArrowDotted/.style={
+    -{Triangle[length=2.1mm, width=1.4mm]},
+    line width=0.55pt,
+    draw=dpMuted,
+    dotted,
+    shorten >=0pt,
+    shorten <=0pt
+  },
+  dpPathLabel/.style={
+    font=\scriptsize,
+    fill=white,
+    inner sep=1.2pt,
+    text=dpCharcoal
+  },
+  % Pure-typeset editorial node (zero heavy card fill)
+  dpCleanNode/.style={
+    rectangle,
+    draw=dpNavy,
+    line width=0.55pt,
+    fill=white,
+    inner xsep=5pt,
+    inner ysep=4pt,
+    align=center,
+    text=dpCharcoal
+  }
+}
+
+% Polygon block arrow (vertical): \vblockarrow[options]{center_x}{y_top}{y_bottom}{shaft_w}{head_w}{head_h}
+\newcommand{\vblockarrow}[7][fill=dpTintNavy, draw=dpNavy, line width=0.5pt]{%
+  \pgfmathsetmacro{\dpYNeck}{#4 + #7}%
+  \path[#1]
+    ({#2 - #5/2}, #3) --
+    ({#2 + #5/2}, #3) --
+    ({#2 + #5/2}, \dpYNeck) --
+    ({#2 + #6/2}, \dpYNeck) --
+    (#2, #4) --
+    ({#2 - #6/2}, \dpYNeck) --
+    ({#2 - #5/2}, \dpYNeck) -- cycle;
+}
+
+% Polygon block arrow (horizontal): \hblockarrow[options]{x_left}{x_right}{center_y}{shaft_h}{head_h}{head_w}
+\newcommand{\hblockarrow}[7][fill=dpTintNavy, draw=dpNavy, line width=0.5pt]{%
+  \pgfmathsetmacro{\dpXNeck}{#3 - #7}%
+  \path[#1]
+    (#2, {#4 + #5/2}) --
+    (\dpXNeck, {#4 + #5/2}) --
+    (\dpXNeck, {#4 + #6/2}) --
+    (#3, #4) --
+    (\dpXNeck, {#4 - #6/2}) --
+    (\dpXNeck, {#4 - #5/2}) --
+    (#2, {#4 - #5/2}) -- cycle;
+}
+
+\endinput

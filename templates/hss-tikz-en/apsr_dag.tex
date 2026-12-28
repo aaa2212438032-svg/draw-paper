@@ -1,0 +1,32 @@
+% APSR Causal DAG (Directed Acyclic Graph) with Unobserved Confounder U
+% Compile with: python skills/draw-paper/scripts/compile_tikz.py templates/hss-tikz-en/apsr_dag.tex
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{tikz_arrows}
+\usepackage{newtxtext,newtxmath}
+
+\begin{document}
+\begin{tikzpicture}[
+  x=1.0cm, y=1.0cm,
+  dagNode/.style={circle, draw=dpNavy, line width=0.65pt, fill=white, minimum size=1.05cm, align=center, font=\footnotesize},
+  unobsNode/.style={circle, draw=dpSlate, dashed, line width=0.55pt, fill=white, minimum size=0.95cm, align=center, font=\footnotesize, text=dpMuted}
+]
+  \node[dagNode, draw=dpBurgundy, text=dpBurgundy] (D) at (0, 0) {$D$\\[-2pt]{\tiny Treat.}};
+  \node[dagNode] (M) at (3.2, 0) {$M$\\[-2pt]{\tiny Med.}};
+  \node[dagNode] (Y) at (6.4, 0) {$Y$\\[-2pt]{\tiny Out.}};
+  \node[dagNode] (X) at (1.6, 2.0) {$X$\\[-2pt]{\tiny Obs.}};
+  \node[unobsNode] (U) at (4.8, 2.0) {$U$\\[-2pt]{\tiny Latent}};
+  \node[dagNode, draw=dpSlate] (Z) at (-2.8, 0) {$Z$\\[-2pt]{\tiny IV}};
+
+  % Direct & mediating paths
+  \draw[dpArrowFocal] (Z.east) -- node[dpPathLabel, above=2pt]{First stage} (D.west);
+  \draw[dpArrowFocal] (D.east) -- (M.west);
+  \draw[dpArrowFocal] (M.east) -- (Y.west);
+  \draw[dpArrow] (D.south) to[bend right=24] node[dpPathLabel, below=1.5pt]{Direct effect} (Y.south);
+
+  % Confounding paths
+  \draw[dpArrow] (X.south west) -- (D.north east);
+  \draw[dpArrow] (X.south east) -- (Y.north west);
+  \draw[dpArrowDashed] (U.south west) -- (M.north east);
+  \draw[dpArrowDashed] (U.south east) -- (Y.north west);
+\end{tikzpicture}
+\end{document}

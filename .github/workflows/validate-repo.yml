@@ -1,0 +1,47 @@
+name: Validate Draw Paper Repository
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate JSON profiles
+        run: |
+          python -c "import json; json.load(open('skills/draw-paper/assets/journal_profiles.json', encoding='utf-8')); print('journal_profiles.json OK')"
+
+      - name: Check Python syntax
+        run: |
+          python -m py_compile \
+            skills/draw-paper/assets/palettes.py \
+            skills/draw-paper/scripts/compile_tikz.py \
+            skills/draw-paper/scripts/audit_figure.py \
+            templates/stem/*.py \
+            templates/hss-empirical/*.py
+          echo "All Python scripts compiled cleanly."
+
+      - name: Check README image links
+        run: |
+          python - <<'EOF'
+          import os, re, sys
+          with open("README.md", encoding="utf-8") as f:
+              text = f.read()
+          imgs = re.findall(r'!\[[^\]]*\]\(([^)]+)\)', text)
+          missing = [p for p in imgs if not p.startswith("http") and not os.path.exists(p)]
+          if missing:
+              print("Missing README images:", missing)
+              sys.exit(1)
+          print(f"All {len(imgs)} README image links verified.")
+          EOF
