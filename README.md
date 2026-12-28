@@ -28,7 +28,17 @@
 | :---: |
 | ![STEM Figure 3](gallery/stem/fig3_ablation_correlation.png) |
 
-### Track B — Humanities & Social Sciences Empirical (`gallery/hss/`, 400 DPI)
+### Track B-1 — HSS Conceptual & Mechanism Diagrams (`gallery/hss/`, 400 DPI)
+
+| English HSS Mechanism Templates (6-in-1: AER, JPART, APSR DAG, MSEM, CLD, Process Tracing) |
+| :---: |
+| ![HSS English Mechanisms](gallery/hss/hss_mechanisms_en_suite.png) |
+
+| 中文 CSSCI 顶刊黑宋混排机理图（《管理世界》16 cm 满栏宽 + 复杂长文本有调节中介图） |
+| :---: |
+| ![HSS Chinese Mechanisms](gallery/hss/hss_mechanisms_zh_suite.png) |
+
+### Track B-2 — Humanities & Social Sciences Empirical (`gallery/hss/`, 400 DPI)
 
 | Staggered DID Event Study (`AER`) | Sharp RDD Binscatter (`QJE`) |
 | :---: | :---: |
@@ -38,7 +48,7 @@
 | :---: | :---: |
 | ![Heterogeneity Forest](gallery/hss/heterogeneity_forest.png) | ![Interflex Moderation](gallery/hss/interflex_moderation.png) |
 
-> Track B-1 **TikZ/LaTeX Conceptual Templates** (`AER`, `JPART`, `APSR DAG`, `MSEM`, `CLD`, `Process Tracing`, 《管理世界》16 cm 黑宋混排, 复杂长文本有调节的中介图) are ready to compile under [`templates/hss-tikz-en/`](templates/hss-tikz-en/) and [`templates/hss-tikz-zh/`](templates/hss-tikz-zh/) using [`scripts/compile_tikz.py`](skills/draw-paper/scripts/compile_tikz.py).
+> Full compilable LaTeX/TikZ sources: [`templates/hss-tikz-en/`](templates/hss-tikz-en/) (6 templates) and [`templates/hss-tikz-zh/`](templates/hss-tikz-zh/) (2 templates), compiled via [`scripts/compile_tikz.py`](skills/draw-paper/scripts/compile_tikz.py).
 
 ---
 
