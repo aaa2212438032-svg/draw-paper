@@ -26,7 +26,7 @@ Eliminate "AI dashboard / SaaS card" color blocks. Float elements directly on an
 - **Typography ink**: Primary Ink `#1F2933`, Muted Ink `#616E7C`.
 - **Diverging colormap**: `#243B53` -> `#829AB1` -> `#F5F4F0` -> `#DFA08E` -> `#C85A3F`.
 - **Airy pure-white sequential colormap**: `#FFFFFF` -> `#EDF2F7` -> `#C3D3E2` -> `#7B96B0` -> `#3E5C76` -> `#243B53` (prevents heavy dark square blocks in 2D spatial fields).
-- **Forbidden**: Rounded outer container cards, solid dark banner headers on top of diagrams, beige-filled inset boxes, neon/fluorescent colors, direct red-green pairs, rainbow/jet colormaps, and 3D statistical charts.
+- **Forbidden**: Rounded outer container cards, solid dark banner headers on top of diagrams, **box-and-arrow / text-in-rectangle flowcharts (e.g., stacking rectangular cards with left accent stripes, thick top/bottom bars, or multi-line prose inside boxes)**, beige-filled inset boxes, neon/fluorescent colors, direct red-green pairs, rainbow/jet colormaps, and 3D statistical charts.
 
 ## Core Workflow: The 3D Matte + 2D Vector Hybrid Pipeline
 
@@ -44,14 +44,18 @@ Eliminate "AI dashboard / SaaS card" color blocks. Float elements directly on an
    - **Statistical Trajectories & Rainclouds**: Realistic multi-seed trajectories with light 95% CI washes (`alpha=0.06-0.10`), direct end-of-line or curve-shoulder labels (zero floating legend boxes), and **pure-white transparent zoomed insets** (`facecolor='#FFFFFF'`, open L-axes). For rainclouds, use airy `alpha=0.14` half-violin washes with crisp `0.75 pt` outlines, hollow circles for controls/baselines vs. solid terracotta for `Ours`, slim IQR bars, white-ringed medians, multi-level brackets with italic *P*, and statistical test footnotes.
    - **Ablation Bars**: Embed left-aligned category labels inside bars, offset individual run scatter dots cleanly above the bar centerline so `mean ± s.d.` error bars are 100% unobstructed, add a dashed full-model vertical baseline, and wrap right-side delta labels in opaque white masks (`bbox`) where crossing reference lines.
    - **Hybrid Heatmaps & 2D Spatial Fields**: Use zero-redundancy upper-triangle proportional bubbles + lower-triangle exact values/stars, dual hierarchical dendrograms, module annotation strips, white interior-only seams, and diagonal feature names (omitting redundant y-axis labels). For 2D spatial fields, use the airy pure-white-base sequential colormap + fine slate contour lines, 45-degree elbow callouts into open corners, a crisp scale bar (`10 μm` / `2 nm`), and light line-art top/right marginal profiles.
-   - **Architectures & Taxonomies**: Use custom concave stealth arrowheads anchored with 0-gap contact and generous straight entry stems (`>= 2.5x` arrowhead length), shared vertical trunk spines, full-width horizontal row guides, complexity/paradigm tag columns, and calibrated 0–100 lollipop plots instead of unscaled progress bars.
+   - **Architectures & Schematics (Zero-Box / Anti-Flowchart Law)**: NEVER draw system or model architectures as stacked rectangular text cards connected by arrows (that reads like PowerPoint / Mermaid / SaaS UI). Instead, follow *Nature* / DeepMind visual-primitive rules:
+     - **Replace every text box with a domain-native geometric primitive** floating directly on `#FFFFFF`: e.g., discrete token vector strips/matrices for inputs; stacked translucent/offset slices or attention-chord grids for encoders; an actual Poincaré disk / geodesic fan / manifold mesh for geometric routers; bottleneck hourglass/trapezoid silhouettes for FFN/MLP experts; mini logit probability spectrum bars for output heads; delicate borderless equation callouts for auxiliary losses.
+     - **Typography outside, geometry inside**: Keep geometric primitives clean and free of multi-line prose. Place concise 1–2 line borderless editorial titles + math formulas in an aligned left/right margin column (or beside each primitive with `0.45 pt` hairline ticks), never wrapped in rectangular frames or left-bar callout cards.
+     - **Precision connectors**: Use custom concave stealth arrowheads anchored with 0-gap contact and generous straight entry stems (`>= 2.5x` arrowhead length), shared vertical trunk spines, and hairline dashed skip paths.
+   - **Taxonomies**: Use full-width horizontal row guides, complexity/paradigm tag columns, and calibrated 0–100 lollipop plots instead of unscaled progress bars.
 
 4. **Mandatory Pre-Delivery Pixel Audit**:
    - ALWAYS inspect every rendered PNG visually before delivery. Check that every 3D callout pointer hits the exact 3D surface/layer, zero labels overlap curves/insets/borders, no distributions are clipped at axis limits, and scatter dots do not obscure error bars. Fix and re-verify before presenting to the user.
 
 ## Gotchas
 
-- Wrapping mechanisms in rounded UI cards with solid dark banner headers immediately makes figures look AI-generated; float 3D renders and line-art directly on pure white `#FFFFFF` with thin underline accents instead.
+- Wrapping mechanisms in rounded UI cards, rectangular text boxes with left/bottom accent bars, or solid dark banner headers immediately makes figures look AI-generated; replace every text box with a domain-native geometric primitive (vector strips, chord slices, Poincaré disks, FFN hourglasses, logit spectra) floating on pure white `#FFFFFF` with borderless margin typography.
 - Never put text inside image generation prompts for scientific figures; always render pure zero-text 3D matte visuals and add razor-sharp vector Arial labels in Python.
 - End-of-line curve labels collide when curves decay toward zero together; place direct labels cleanly near separated curve shoulders/peaks when tails converge.
 - Always snap near-white (`>= 250`) background pixels of embedded 3D renders to pure `255` so zero faint bounding rectangle appears against the pure-white figure canvas.
