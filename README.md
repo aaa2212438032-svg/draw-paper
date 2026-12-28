@@ -1,26 +1,52 @@
 # nature-figure-design
 
-An Agent Skill for designing and generating publication-grade *Nature*, *Science*, *Cell*, and CAS Zone 1 academic paper figures across all disciplines.
+A modular Agent Skill for designing and generating publication-grade academic paper figures (*Nature*, *Science*, *Cell*, *Nature Machine Intelligence*, and CAS Zone 1 journals).
 
-## Highlights
+## Discipline Modules
 
-- **85 / 10 / 5 Pure-White Editorial System (Nordic Slate & Terracotta)** — Eliminates cluttered "AI dashboard / SaaS card" styling with 85% pure-white negative space (`#FFFFFF`), 10% structural slate (`#243B53` / `#486581` / `#8FA3B5`), and 5% surgical terracotta accent (`#C85A3F`).
-- **3D Matte + 2D Vector Hybrid Pipeline** — Pairs zero-text Blender / Cinema 4D matte ceramic 3D renders (Panel `a`) with crisp vector Arial callouts and precision `matplotlib` / `seaborn` statistical validation panels (`b–d`).
-- **Strict Print Typography** — Global Arial/Helvetica sans-serif, 5–7 pt body/tick labels, 8–9 pt bold lowercase panel tags, `0.50 pt` open L-axes, and italicized statistical variables (`n`, `P`, `r`, `Q`, `N`).
-- **Mandatory Pre-Delivery Pixel Audit** — Visual inspection checklist ensuring exact callout targeting, zero label collisions, unclipped distributions, and unobstructed error bars.
+| Module | Status | Specification | Examples |
+| :--- | :--- | :--- | :--- |
+| **STEM / Natural Sciences & Engineering** | ✅ Encapsulated (`v0.1.0-stem`) | [references/stem-natural-sciences.md](references/stem-natural-sciences.md) | [examples/stem_ai_paper/](examples/stem_ai_paper/) |
+| **Humanities & Social Sciences (HSS)** | 🚧 Next milestone | *In design* | *Coming soon* |
+
+## Core Principles (`v0.1.0-stem`)
+
+- **85 / 10 / 5 Pure-White Editorial System (Nordic Slate & Terracotta)** — 85% pure-white negative space (`#FFFFFF`), 10% structural slate (`#243B53` / `#486581` / `#8FA3B5`), and 5% surgical terracotta focal accent (`#C85A3F`).
+- **3D Matte Ceramic + 2D Vector Hybrid Pipeline** — Zero-text Blender / Cinema 4D matte ceramic 3D renders seamlessly blended onto `#FFFFFF` with `0.46 pt` vector Arial callouts, paired with precision `matplotlib` / `seaborn` statistical panels.
+- **Zero-Box / Anti-Flowchart Law** — Replaces "text-in-a-box" AI flowcharts with domain-native geometric primitives (token vector strips, attention-chord planes, Poincaré disks, SwiGLU hourglass silhouettes, logit spectra) and borderless aligned margin typography.
+- **Slim Proportions & Mandatory Pixel Audit** — Slim ablation bars (`height=0.34–0.40`) with unobstructed error bars, zero-redundancy upper/lower correlation matrices, and a mandatory high-resolution visual audit before delivery.
+
+## Visual Showcase (`v0.1.0-stem` — AI Paper Reference Suite)
+
+### Figure 1 — 3D Matte Ceramic Cutaway + 2D Spatial Field + Scaling + Raincloud
+![Figure 1](examples/stem_ai_paper/fig1_hybrid_mechanism_validation.png)
+
+### Figure 2 — Zero-Box Geometric Architecture + *Nature Reviews* Paradigm Taxonomy
+![Figure 2](examples/stem_ai_paper/fig2_architecture_taxonomy.png)
+
+### Figure 3 — Slim Component Ablation + Zero-Redundancy Hybrid Correlation Matrix
+![Figure 3](examples/stem_ai_paper/fig3_ablation_correlation.png)
 
 ## Repository Structure
 
 ```text
 nature-figure-design/
-├── SKILL.md
-├── README.md
-└── LICENSE
+├── SKILL.md                                  # Core skill entry & discipline router
+├── README.md                                 # Documentation & visual showcase
+├── LICENSE                                   # MIT License
+├── references/
+│   └── stem-natural-sciences.md              # Encapsulated STEM v0.1.0 specification
+└── examples/
+    └── stem_ai_paper/                        # Reproducible AI paper figure suite
+        ├── assets/panel_a_3d_matte.jpg
+        ├── fig1_hybrid_mechanism_validation.py / .png
+        ├── fig2_architecture_taxonomy.py / .png
+        └── fig3_ablation_correlation.py / .png
 ```
 
 ## Installation
 
-Copy or clone this repository into your agent's skills directory (for example, `~/.agents/skills/nature-figure-design/`):
+Clone this repository into your agent's skills directory (for example, `~/.agents/skills/nature-figure-design/`):
 
 ```bash
 git clone https://github.com/aaa2212438032-svg/nature-figure-design.git ~/.agents/skills/nature-figure-design
