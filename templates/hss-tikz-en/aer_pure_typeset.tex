@@ -18,10 +18,10 @@
   }
 ]
   % Nodes (pure-typeset: top & bottom hairline rules only, zero heavy side borders)
-  \node[ruleBox] (shock) at (0, 0) {\textbf{Policy Shock}\\{\scriptsize\color{dpMuted} Exogenous tariff\\reform ($t = 0$)}};
-  \node[ruleBox] (realloc) at (4.4, 0) {\textbf{Factor Reallocation}\\{\scriptsize\color{dpMuted} Capital \& labor\\across sectors}};
-  \node[ruleBox] (prod) at (8.8, 0) {\textbf{Aggregate TFP}\\{\scriptsize\color{dpMuted} Firm-level output\\dispersion ($\sigma^2$)}};
-  \node[ruleBox] (wedge) at (4.4, -2.05) {\textbf{Credit Frictions}\\{\scriptsize\color{dpMuted} Collateral constraint\\wedge ($\tau_i$)}};
+  \node[ruleBox] (shock) at (0, 0) {\textbf{Policy Shock}\\[2pt]\textcolor{dpMuted}{\scriptsize Exogenous tariff}\\[-1pt]\textcolor{dpMuted}{\scriptsize reform ($t = 0$)}};
+  \node[ruleBox] (realloc) at (4.4, 0) {\textbf{Factor Reallocation}\\[2pt]\textcolor{dpMuted}{\scriptsize Capital \& labor}\\[-1pt]\textcolor{dpMuted}{\scriptsize across sectors}};
+  \node[ruleBox] (prod) at (8.8, 0) {\textbf{Aggregate TFP}\\[2pt]\textcolor{dpMuted}{\scriptsize Firm-level output}\\[-1pt]\textcolor{dpMuted}{\scriptsize dispersion ($\sigma^2$)}};
+  \node[ruleBox] (wedge) at (4.4, -2.05) {\textbf{Credit Frictions}\\[2pt]\textcolor{dpMuted}{\scriptsize Collateral constraint}\\[-1pt]\textcolor{dpMuted}{\scriptsize wedge ($\tau_i$)}};
 
   \foreach \n in {shock, realloc, prod, wedge} {
     \draw[dpNavy, line width=0.8pt] (\n.north west) -- (\n.north east);

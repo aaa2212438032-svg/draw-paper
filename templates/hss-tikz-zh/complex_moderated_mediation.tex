@@ -35,8 +35,8 @@
   \draw[dpArrowFocal] (M.east) -| node[dpPathLabel, pos=0.32, above=1.5pt]{$H_2\ (+)$} (Y.north);
   \draw[dpArrow] (X.east) -- node[dpPathLabel, above=1.5pt]{直接效应 $c'$} (Y.west);
 
-  % Moderation pointing directly to the midpoint of path X->Y and X->M
+  % Moderation pointing directly to the midpoint of path X->Y and X->M (zero overlap with X)
   \draw[dpArrowDashed] (W.north) -- node[dpPathLabel, right=2pt]{调节 $H_3$} (5.6, 0.0);
-  \draw[dpArrowDotted] (W.north west) -| (2.0, 2.3) node[dpPathLabel, pos=0.35, left=1.5pt]{第一阶段调节 $H_4$};
+  \draw[dpArrowDotted] (W.north west) -| (2.65, 2.3) node[dpPathLabel, pos=0.68, right=2pt]{第一阶段调节 $H_4$};
 \end{tikzpicture}
 \end{document}

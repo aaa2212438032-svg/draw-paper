@@ -10,9 +10,9 @@
 
 | Track | Discipline / Target Journals | Aesthetic & Typography | Core Spec | Templates |
 | :--- | :--- | :--- | :--- | :--- |
-| **Track A (STEM)** | *Nature*, *Science*, *Cell*, *NMI*, IEEE, CAS Zone 1 | 85/10/5 pure-white Nordic Slate & Terracotta; Arial/Helvetica; 3D matte ceramic + 2D vector hybrid; Zero-Box schematics | [track-a-stem-nature.md](skills/draw-paper/references/track-a-stem-nature.md) | [templates/stem/](templates/stem/) |
-| **Track B-1 (HSS TikZ)** | *AER*, *JPART*, *APSR*, *Psych Methods*, 《管理世界》, 《经济研究》 | Academic Navy & Burgundy; de-carded pure typeset; 7 Arrow Iron Laws; Chinese 黑宋混排; exact 1:1 cm width | [track-b-hss-tikz.md](skills/draw-paper/references/track-b-hss-tikz.md) | [hss-tikz-en/](templates/hss-tikz-en/) · [hss-tikz-zh/](templates/hss-tikz-zh/) |
-| **Track B-2 (HSS Empirical)** | *AER*, *QJE*, *AMJ*, *APSR*, CSSCI empirical papers | `STIXGeneral` serif; `0.55 pt` open L-axes; DID, RDD, heterogeneity forest, Interflex moderation | [track-b-hss-empirical.md](skills/draw-paper/references/track-b-hss-empirical.md) | [templates/hss-empirical/](templates/hss-empirical/) |
+| **Track A (AI / CS / Eng)** | *Nature*, *Science*, *NMI*, *NeurIPS*, *IEEE* | 85/10/5 pure-white Nordic Slate & Terracotta; Arial/Helvetica; 3D matte ceramic + 2D vector hybrid; Zero-Box schematics | [ai-cs-eng.md](skills/draw-paper/references/ai-cs-eng.md) | [templates/stem/](templates/stem/) |
+| **Track B-1 (Econ / Mgmt / Pol TikZ)** | *AER*, *JPART*, *APSR*, *Psych Methods*, 《管理世界》, 《经济研究》 | Academic Navy & Burgundy; de-carded pure typeset; 7 Arrow Iron Laws; Chinese 黑宋混排; exact 1:1 cm width | [econ-mgmt-pol.md](skills/draw-paper/references/econ-mgmt-pol.md) | [hss-tikz-en/](templates/hss-tikz-en/) · [hss-tikz-zh/](templates/hss-tikz-zh/) |
+| **Track B-2 (HSS Empirical)** | *AER*, *QJE*, *AMJ*, *APSR*, CSSCI empirical papers | `STIXGeneral` serif; `0.55 pt` open L-axes; DID, RDD, heterogeneity forest, Interflex moderation | [econ-mgmt-pol.md](skills/draw-paper/references/econ-mgmt-pol.md) | [templates/hss-empirical/](templates/hss-empirical/) |
 
 ---
 
@@ -86,9 +86,8 @@ draw-paper/
 │   └── draw-paper/
 │       ├── SKILL.md
 │       ├── references/
-│       │   ├── track-a-stem-nature.md
-│       │   ├── track-b-hss-tikz.md
-│       │   └── track-b-hss-empirical.md
+│       │   ├── ai-cs-eng.md
+│       │   └── econ-mgmt-pol.md
 │       ├── assets/
 │       │   ├── tikz_arrows.sty
 │       │   ├── palettes.py
