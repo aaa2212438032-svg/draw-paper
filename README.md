@@ -11,8 +11,8 @@
 | Track | Discipline / Target Journals | Aesthetic & Typography | Core Spec | Templates |
 | :--- | :--- | :--- | :--- | :--- |
 | **Track A (AI / CS / Eng)** | *Nature*, *Science*, *NMI*, *NeurIPS*, *IEEE* | 85/10/5 pure-white Nordic Slate & Terracotta; Arial/Helvetica; 3D matte ceramic + 2D vector hybrid; Zero-Box schematics | [ai-cs-eng.md](skills/draw-paper/references/ai-cs-eng.md) | [templates/stem/](templates/stem/) |
-| **Track B-1 (Econ / Mgmt / Pol TikZ)** | *AER*, *JPART*, *APSR*, *Psych Methods*, 《管理世界》, 《经济研究》 | Academic Navy & Burgundy; de-carded pure typeset; 7 Arrow Iron Laws; Chinese 黑宋混排; exact 1:1 cm width | [econ-mgmt-pol.md](skills/draw-paper/references/econ-mgmt-pol.md) | [hss-tikz-en/](templates/hss-tikz-en/) · [hss-tikz-zh/](templates/hss-tikz-zh/) |
-| **Track B-2 (HSS Empirical)** | *AER*, *QJE*, *AMJ*, *APSR*, CSSCI empirical papers | `STIXGeneral` serif; `0.55 pt` open L-axes; DID, RDD, heterogeneity forest, Interflex moderation | [econ-mgmt-pol.md](skills/draw-paper/references/econ-mgmt-pol.md) | [templates/hss-empirical/](templates/hss-empirical/) |
+| **Track B-1 (HSS Mechanisms & Non-Econ ZH)** | *AER*, *JPART*, *APSR*, *Psych Methods*, 《管理世界》, 《社会学研究》, 《历史研究》, 《法学研究》, 《心理学报》 | EN: Academic Navy; ZH: pure monochrome grayscale (`black!95/72/52/4-7`), Noto + TeX Gyre Termes, 7 Arrow Laws, exact 1:1 cm width | [hss-social-humanities.md](skills/draw-paper/references/hss-social-humanities.md) | [hss-tikz-en/](templates/hss-tikz-en/) · [hss-tikz-zh/](templates/hss-tikz-zh/) |
+| **Track B-2 (HSS Empirical)** | *AER*, *QJE*, *AMJ*, *APSR*, 《政治学研究》, CSSCI empirical papers | `STIXGeneral` serif; `0.55 pt` open L-axes; DID, RDD, forest, Interflex, Conjoint AMCE & Cohort | [hss-social-humanities.md](skills/draw-paper/references/hss-social-humanities.md) | [templates/hss-empirical/](templates/hss-empirical/) |
 
 ---
 
@@ -37,6 +37,10 @@
 | 中文 CSSCI 顶刊黑宋混排机理图（《管理世界》16 cm 满栏宽 + 复杂长文本有调节中介图） |
 | :---: |
 | ![HSS Chinese Mechanisms](gallery/hss/hss_mechanisms_zh_suite.png) |
+
+| 全人文社科覆盖：中文顶刊纯黑白灰印刷标准（5 类非经管真编译：Gioia 编码 / 双轨历史谱系 / 结构洞网络 / 双加工抑制 / 联合实验与世代信任） |
+| :---: |
+| ![HSS Chinese Non-Econ Monochrome Suite](gallery/hss/hss_zh_non_econ_suite.png) |
 
 ### Track B-2 — Humanities & Social Sciences Empirical (`gallery/hss/`, 400 DPI)
 
@@ -87,7 +91,7 @@ draw-paper/
 │       ├── SKILL.md
 │       ├── references/
 │       │   ├── ai-cs-eng.md
-│       │   └── econ-mgmt-pol.md
+│       │   └── hss-social-humanities.md
 │       ├── assets/
 │       │   ├── tikz_arrows.sty
 │       │   ├── palettes.py

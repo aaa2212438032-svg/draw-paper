@@ -1,0 +1,81 @@
+% 历史学/法学/政治哲学：双轨制度谱系演进图（纯黑白灰，15.0 cm）
+% Compile with: python skills/draw-paper/scripts/compile_tikz.py templates/hss-tikz-zh/hss_hist_genealogy_zh.tex --engine lualatex --dpi 400 --pad 36
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[UTF8,fontset=none]{ctex}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+\setsansfont{TeX Gyre Termes}
+\setCJKmainfont[AutoFakeBold=2.2]{Noto Serif SC}
+\setCJKsansfont[AutoFakeBold=2.2]{Noto Sans SC}
+\usepackage{tikz_arrows}
+
+\newcommand{\hT}[1]{\textsf{\textbf{#1}}}
+\newcommand{\sB}[1]{\textrm{#1}}
+
+\begin{document}
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  upperBox/.style={
+    rectangle, draw=black!90, line width=0.60pt, fill=black!6,
+    text width=2.72cm, minimum height=1.52cm, inner xsep=3.5pt, inner ysep=4pt,
+    align=center, font=\fontsize{5.9pt}{7.8pt}\selectfont, text=black!95
+  },
+  lowerBox/.style={
+    rectangle, draw=black!70, line width=0.55pt, dashed, fill=white,
+    text width=2.72cm, minimum height=1.52cm, inner xsep=3.5pt, inner ysep=4pt,
+    align=center, font=\fontsize{5.9pt}{7.8pt}\selectfont, text=black!85
+  },
+  hArrow/.style={-{Triangle[length=1.8mm, width=1.2mm]}, draw=black!85, line width=0.55pt},
+  biArrow/.style={{Triangle[length=1.6mm, width=1.1mm]}-{Triangle[length=1.6mm, width=1.1mm]}, draw=black!72, line width=0.5pt}
+]
+  % Five Year Divider Points: 1900, 1949, 1978, 2012, 至今 (compact 13.0 cm span -> ~14.8 cm print width)
+  \foreach \x/\yr in {0.0/1900, 3.25/1949, 6.50/1978, 9.75/2012, 13.00/至今} {
+    \draw[black!30, line width=0.45pt, dashed] (\x, 0.15) -- (\x, 5.15);
+    \draw[black!95, line width=0.80pt] (\x, 5.05) -- (\x, 5.30);
+    \node[anchor=south, font=\fontsize{7.2pt}{8.5pt}\selectfont\bfseries, text=black!95] at (\x, 5.34) {\yr};
+  }
+  % Horizontal Era Header Baseline
+  \draw[black!95, line width=0.75pt] (0.0, 5.18) -- (13.00, 5.18);
+
+  % Phase Titles strictly centered between year dividers
+  \node[font=\fontsize{6.5pt}{8.0pt}\selectfont, text=black!90] at (1.625, 4.78) {\hT{清末民初：移植与调适}};
+  \node[font=\fontsize{6.5pt}{8.0pt}\selectfont, text=black!90] at (4.875, 4.78) {\hT{计划时期：国家化统合}};
+  \node[font=\fontsize{6.5pt}{8.0pt}\selectfont, text=black!90] at (8.125, 4.78) {\hT{转轨时期：双轨并存}};
+  \node[font=\fontsize{6.5pt}{8.0pt}\selectfont, text=black!90] at (11.375, 4.78) {\hT{新时代：法治化融合}};
+
+  % Track Labels on left margin
+  \node[anchor=east, align=right, font=\fontsize{6.0pt}{7.4pt}\selectfont, text=black!95] at (-0.18, 3.55) {\hT{上轨}\\[1pt]\sB{正式法权}};
+  \node[anchor=east, align=right, font=\fontsize{6.0pt}{7.4pt}\selectfont, text=black!72] at (-0.18, 1.15) {\hT{下轨}\\[1pt]\sB{地方惯习}};
+
+  % Upper Track: Formal Legal Authority (solid border + light gray fill)
+  \node[upperBox] (u1) at (1.625, 3.55) {\hT{成文法典初建}\\[3pt]\sB{《大清民律草案》\\与地方审判厅试设}};
+  \node[upperBox] (u2) at (4.875, 3.55) {\hT{集体化产权重组}\\[3pt]\sB{生产队三级所有\\与人民公社章程}};
+  \node[upperBox] (u3) at (8.125, 3.55) {\hT{承包经营法制化}\\[3pt]\sB{《农村土地承包法》\\与二轮延包确权}};
+  \node[upperBox] (u4) at (11.375, 3.55) {\hT{三权分置入典}\\[3pt]\sB{《民法典》物权编\\与经营权规范流转}};
+
+  % Lower Track: Local Customary Practice (dashed border + pure white fill)
+  \node[lowerBox] (l1) at (1.625, 1.15) {\hT{宗族与乡约自治}\\[3pt]\sB{族田祭产秩序与\\乡绅调解习惯法}};
+  \node[lowerBox] (l2) at (4.875, 1.15) {\hT{熟人社会隐性互惠}\\[3pt]\sB{宅基地换工与\\非正式口头借贷}};
+  \node[lowerBox] (l3) at (8.125, 1.15) {\hT{差序格局弹性调整}\\[3pt]\sB{村规民约分地\\与亲缘转包默契}};
+  \node[lowerBox] (l4) at (11.375, 1.15) {\hT{村社协商型治理}\\[3pt]\sB{理事会民主议事\\与习惯规则成文化}};
+
+  % Horizontal timeline progression arrows
+  \draw[hArrow] (u1.east) -- (u2.west);
+  \draw[hArrow] (u2.east) -- (u3.west);
+  \draw[hArrow] (u3.east) -- (u4.west);
+  \draw[hArrow, dashed, draw=black!70] (l1.east) -- (l2.west);
+  \draw[hArrow, dashed, draw=black!70] (l2.east) -- (l3.west);
+  \draw[hArrow, dashed, draw=black!70] (l3.east) -- (l4.west);
+
+  % Vertical bidirectional interactions with white-masked centered labels
+  \draw[biArrow] (u1.south) -- node[fill=white, inner sep=1.8pt, font=\fontsize{5.5pt}{6.5pt}\selectfont, text=black!85]{礼法张力} (l1.north);
+  \draw[biArrow] (u2.south) -- node[fill=white, inner sep=1.8pt, font=\fontsize{5.5pt}{6.5pt}\selectfont, text=black!85]{行政吸纳} (l2.north);
+  \draw[biArrow] (u3.south) -- node[fill=white, inner sep=1.8pt, font=\fontsize{5.5pt}{6.5pt}\selectfont, text=black!85]{弹性共治} (l3.north);
+  \draw[biArrow] (u4.south) -- node[fill=white, inner sep=1.8pt, font=\fontsize{5.5pt}{6.5pt}\selectfont, text=black!85]{制度互嵌} (l4.north);
+
+  % Compact legend & note
+  \draw[black!45, line width=0.45pt] (0.0, 0.05) -- (13.00, 0.05);
+  \node[anchor=north west, font=\fontsize{5.4pt}{6.8pt}\selectfont, text=black!65] at (0.0, -0.05)
+    {\sB{注：竖向虚线为关键制度变迁年份分界点，各阶段框严格居中于区间内；上轨灰底实线示正式法权，下轨白底虚线示地方惯习。}};
+\end{tikzpicture}
+\end{document}
