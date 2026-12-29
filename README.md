@@ -28,15 +28,7 @@
 | :---: |
 | ![STEM Figure 3](gallery/stem/fig3_ablation_correlation.png) |
 
-### Track B-1 — HSS Conceptual & Mechanism Diagrams (`gallery/hss/`, 400 DPI)
-
-| English HSS Mechanism Templates (6-in-1: AER, JPART, APSR DAG, MSEM, CLD, Process Tracing) |
-| :---: |
-| ![HSS English Mechanisms](gallery/hss/hss_mechanisms_en_suite.png) |
-
-| 中文 CSSCI 顶刊黑宋混排机理图（《管理世界》16 cm 满栏宽 + 复杂长文本有调节中介图） |
-| :---: |
-| ![HSS Chinese Mechanisms](gallery/hss/hss_mechanisms_zh_suite.png) |
+### Track B-1 — HSS Monochrome Top-Journal Suite (`gallery/hss/`, 400 DPI)
 
 | 全人文社科覆盖：中文顶刊纯黑白灰印刷标准（5 类非经管真编译：Gioia 编码 / 双轨历史谱系 / 结构洞网络 / 双加工抑制 / 联合实验与世代信任） |
 | :---: |
