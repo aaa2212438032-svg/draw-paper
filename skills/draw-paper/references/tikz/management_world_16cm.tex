@@ -1,0 +1,51 @@
+% 《管理世界》16cm 黑宋混排理论机制框架图
+% Compile with: python skills/draw-paper/scripts/compile_tikz.py templates/hss-tikz-zh/management_world_16cm.tex --engine xelatex
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[UTF8,fontset=windows]{ctex}
+\usepackage{tikz_arrows}
+
+\newcommand{\hTitle}[1]{\textsf{\textbf{#1}}}
+\newcommand{\sBody}[1]{\textrm{#1}}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm, y=1cm]
+  % Exact 16.0 cm print width envelope: x in [0, 15.6]
+  \node[anchor=west, font=\small, text=dpCharcoal] at (0, 3.85) {\hTitle{图1\quad 数据要素市场化配置驱动企业全要素生产率提升的理论机制}};
+  \draw[dpNavy, line width=0.7pt] (0, 3.55) -- (15.6, 3.55);
+
+  % Stage 1: Policy Driver
+  \node[dpCleanNode, text width=3.1cm] (s1) at (1.75, 1.5) {
+    \hTitle{\small 制度驱动层}\\[3pt]
+    {\scriptsize\sBody{数据要素交易平台建设\\产权登记与合规治理\\公共数据授权开放}}
+  };
+
+  % Stage 2: Dual Mediating Channels (comfortable vertical breathing room)
+  \node[dpCleanNode, draw=dpBurgundy, text width=4.0cm] (s2a) at (7.55, 2.55) {
+    \hTitle{\small\color{dpBurgundy} 信息摩擦缓解机制}\\[3pt]
+    {\scriptsize\sBody{降低银企信息不对称\\提升外部融资可得性（$H_1$）}}
+  };
+  \node[dpCleanNode, text width=4.0cm] (s2b) at (7.55, 0.45) {
+    \hTitle{\small 协同创新溢出机制}\\[3pt]
+    {\scriptsize\sBody{跨链知识共享与算法复用\\加速绿色与数字专利转化（$H_2$）}}
+  };
+
+  % Stage 3: Outcome
+  \node[dpCleanNode, text width=3.1cm] (s3) at (13.85, 1.5) {
+    \hTitle{\small 绩效结果层}\\[3pt]
+    {\scriptsize\sBody{企业全要素生产率\\（TFP\_LP / TFP\_OP）\\高质量发展水平}}
+  };
+
+  % Polygon block arrows + crisp connectors
+  \hblockarrow[fill=dpTintNavy, draw=dpNavy, line width=0.45pt]{3.65}{4.85}{1.50}{0.22}{0.46}{0.32}
+  \draw[dpArrowFocal] (4.85, 1.50) |- (s2a.west);
+  \draw[dpArrow] (4.85, 1.50) |- (s2b.west);
+
+  \draw[dpArrowFocal] (s2a.east) -| (10.75, 1.50);
+  \draw[dpArrow] (s2b.east) -| (10.75, 1.50);
+  \hblockarrow[fill=dpTintBurg, draw=dpBurgundy, line width=0.5pt]{10.75}{11.95}{1.50}{0.22}{0.46}{0.32}
+
+  % Boundary / Footer hairline
+  \draw[dpHairline, line width=0.5pt] (0, -0.55) -- (15.6, -0.55);
+  \node[anchor=west, font=\tiny, text=dpMuted] at (0, -0.82) {\sBody{注：按《管理世界》正文 16.0 cm 满栏宽 1:1 设计；结构标题采用黑体，描述正文采用宋体，参数采用 Times/STIX 斜体。}};
+\end{tikzpicture}
+\end{document}

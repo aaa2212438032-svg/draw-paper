@@ -1,0 +1,26 @@
+% JPART Nested Public Governance Framework
+% Compile with: python skills/draw-paper/scripts/compile_tikz.py templates/hss-tikz-en/jpart_nested_governance.tex
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{tikz_arrows}
+\usepackage{newtxtext,newtxmath}
+
+\begin{document}
+\begin{tikzpicture}[font=\footnotesize]
+  % Micro-level core nodes
+  \node[dpCleanNode, text width=2.8cm] (citizen) at (0, 0) {\textbf{Frontline Discretion}\\{\scriptsize Street-level bureaucrats}};
+  \node[dpCleanNode, text width=2.8cm] (coprod) at (4.4, 0) {\textbf{Citizen Co-Production}\\{\scriptsize Service responsiveness}};
+  \draw[dpArrow] (citizen.east) -- node[dpPathLabel, above=2pt]{Trust} (coprod.west);
+
+  % Meso-level organizational container
+  \node[draw=dpSlate, line width=0.6pt, dashed, inner xsep=12pt, inner ysep=16pt,
+        fit=(citizen)(coprod), label={[anchor=north west, font=\scriptsize\bfseries, text=dpSlate]north west:Meso Layer: Municipal Agency Capacity}] (meso) {};
+
+  % Macro-level institutional regime container
+  \node[draw=dpNavy, line width=0.75pt, inner xsep=18pt, inner ysep=22pt,
+        fit=(meso), label={[anchor=north west, font=\footnotesize\bfseries, text=dpNavy]north west:Macro Layer: Fiscal Federalism \& Regulatory Mandate}] (macro) {};
+
+  % External outcome
+  \node[dpCleanNode, draw=dpBurgundy, text width=2.6cm, right=1.3cm of macro.east] (out) {\textbf{\color{dpBurgundy}Policy Equity}\\{\scriptsize Distributional outcome}};
+  \draw[dpArrowFocal] (macro.east) -- node[dpPathLabel, above=2pt]{Implementation} (out.west);
+\end{tikzpicture}
+\end{document}

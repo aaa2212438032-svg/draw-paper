@@ -1,0 +1,110 @@
+% 质性社会学/人类学/教育学：Gioia 三级编码数据结构图（纯黑白灰，15.0 cm）
+% Compile with: python skills/draw-paper/scripts/compile_tikz.py templates/hss-tikz-zh/hss_gioia_coding_zh.tex --engine lualatex --dpi 400 --pad 36
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[UTF8,fontset=none]{ctex}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+\setsansfont{TeX Gyre Termes}
+\setCJKmainfont[AutoFakeBold=2.2]{Noto Serif SC}
+\setCJKsansfont[AutoFakeBold=2.2]{Noto Sans SC}
+\usepackage{tikz_arrows}
+
+\newcommand{\hT}[1]{\textsf{\textbf{#1}}}
+\newcommand{\sB}[1]{\textrm{#1}}
+
+\begin{document}
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  gArrow/.style={-{Triangle[length=2.1mm, width=1.4mm]}, draw=black!85, line width=0.55pt},
+  firstBox/.style={
+    rectangle, draw=black!55, line width=0.45pt, fill=black!4,
+    text width=5.15cm, inner xsep=5pt, inner ysep=4pt,
+    align=left, font=\fontsize{6.4pt}{8.2pt}\selectfont, text=black!90
+  },
+  secondBox/.style={
+    rectangle, draw=black!85, line width=0.60pt, fill=white,
+    text width=4.05cm, inner xsep=5pt, inner ysep=4.5pt,
+    align=left, text=black!95
+  },
+  aggBox/.style={
+    rectangle, draw=black!95, line width=0.55pt, double, double distance=1.3pt,
+    fill=black!6, text width=3.15cm, inner xsep=5pt, inner ysep=6pt,
+    align=center, text=black!95
+  }
+]
+  % Column Headers (pure monochrome bold rules, zero color fill)
+  \node[anchor=south, font=\fontsize{7.8pt}{9.5pt}\selectfont] at (2.75, 7.62) {\hT{一阶概念（受访者原生编码）}};
+  \node[anchor=south, font=\fontsize{7.8pt}{9.5pt}\selectfont] at (8.45, 7.62) {\hT{二阶主题（理论抽象范畴）}};
+  \node[anchor=south, font=\fontsize{7.8pt}{9.5pt}\selectfont] at (13.20, 7.62) {\hT{聚合维度（核心构念）}};
+  \draw[black!95, line width=0.8pt] (0.0, 7.50) -- (5.50, 7.50);
+  \draw[black!95, line width=0.8pt] (6.30, 7.50) -- (10.60, 7.50);
+  \draw[black!95, line width=0.8pt] (11.45, 7.50) -- (14.95, 7.50);
+
+  % 4 compact First-Order Concept Groups (a1-a12 + frequencies n=xx)
+  \node[firstBox] (c1) at (2.75, 6.28) {
+    \textbf{a1}~~平台派单权重向高活跃骑手倾斜（$n=24$）\\
+    \textbf{a2}~~申诉窗口缩至\hspace{1pt}15\hspace{1pt}分钟且自动驳回（$n=19$）\\
+    \textbf{a3}~~隐性扣款规则不予事前披露（$n=16$）
+  };
+  \node[firstBox] (c2) at (2.75, 4.44) {
+    \textbf{a4}~~以跨单顺路经验预判拥堵节点（$n=22$）\\
+    \textbf{a5}~~骑手微信群实时共享电梯卡顿信息（$n=18$）\\
+    \textbf{a6}~~借用社区便利店暂存超时货品（$n=11$）
+  };
+  \node[firstBox] (c3) at (2.75, 2.52) {
+    \textbf{a7}~~借亲友身份多账号轮换规避疲劳锁（$n=14$）\\
+    \textbf{a8}~~高峰期主动放弃远距低效补贴单（$n=20$）\\
+    \textbf{a9}~~集体通过“延迟点击送达”缓冲考核（$n=13$）
+  };
+  \node[firstBox] (c4) at (2.75, 0.68) {
+    \textbf{a10}~~站点自发设立“新手错单免责周”（$n=9$）\\
+    \textbf{a11}~~工会介入推动极端天气免罚条款（$n=15$）\\
+    \textbf{a12}~~跨站长协商调剂区域配送半径（$n=12$）
+  };
+
+  % Second-Order Themes (Bold Hei title + balanced 2-line charcoal Song gloss, zero widows)
+  \node[secondBox] (t1) at (8.45, 6.32) {
+    \hT{\fontsize{7.4pt}{9pt}\selectfont 算法规则不透明与不对称}\\[2.5pt]
+    {\color{black!72}\fontsize{6.0pt}{7.6pt}\selectfont\sB{黑箱化绩效惩戒与单向申诉机制\\压缩骑手基层裁量空间}}
+  };
+  \node[secondBox] (t2) at (8.45, 4.44) {
+    \hT{\fontsize{7.4pt}{9pt}\selectfont 局部默会知识与非正式互助}\\[2.5pt]
+    {\color{black!72}\fontsize{6.0pt}{7.6pt}\selectfont\sB{劳动者在物理空间中生产\\超出算法模型的弹性经验}}
+  };
+  \node[secondBox] (t3) at (8.45, 2.52) {
+    \hT{\fontsize{7.4pt}{9pt}\selectfont 日常微抵抗与策略性规避}\\[2.5pt]
+    {\color{black!72}\fontsize{6.0pt}{7.6pt}\selectfont\sB{个体与群体通过隐蔽行为\\重构时间自主权与安全边界}}
+  };
+  \node[secondBox] (t4) at (8.45, 0.64) {
+    \hT{\fontsize{7.4pt}{9pt}\selectfont 制度缝隙中的软性调适规范}\\[2.5pt]
+    {\color{black!72}\fontsize{6.0pt}{7.6pt}\selectfont\sB{基层组织与外部制度协商\\形成的缓冲性保护规则}}
+  };
+
+  % Aggregate Dimensions (pure black double-bordered boxes)
+  \node[aggBox] (g1) at (13.20, 5.36) {
+    \hT{\fontsize{7.8pt}{9.8pt}\selectfont 结构性张力：\\[1pt]技术控制与弹性缺口}\\[3pt]
+    {\color{black!72}\fontsize{5.8pt}{7.2pt}\selectfont\sB{共\hspace{1pt}6\hspace{1pt}个一阶概念，\hspace{1pt}110\hspace{1pt}条证据段}}
+  };
+  \node[aggBox] (g2) at (13.20, 1.60) {
+    \hT{\fontsize{7.8pt}{9.8pt}\selectfont 社会性调适：\\[1pt]秩序再生产与制度缓冲}\\[3pt]
+    {\color{black!72}\fontsize{5.8pt}{7.2pt}\selectfont\sB{共\hspace{1pt}6\hspace{1pt}个一阶概念，\hspace{1pt}83\hspace{1pt}条证据段}}
+  };
+
+  % Orthogonal connectors (zero sloped CJK, zero crossings)
+  \foreach \i in {1,2,3,4} {
+    \draw[gArrow] (c\i.east) -- (t\i.west);
+  }
+  \draw[black!85, line width=0.55pt] (t1.east) -- (11.00, 6.28) -- (11.00, 5.36);
+  \draw[black!85, line width=0.55pt] (t2.east) -- (11.00, 4.44) -- (11.00, 5.36);
+  \draw[gArrow] (11.00, 5.36) -- (g1.west);
+
+  \draw[black!85, line width=0.55pt] (t3.east) -- (11.00, 2.52) -- (11.00, 1.60);
+  \draw[black!85, line width=0.55pt] (t4.east) -- (11.00, 0.68) -- (11.00, 1.60);
+  \draw[gArrow] (11.00, 1.60) -- (g2.west);
+
+  % Subtle footer note
+  \draw[black!45, line width=0.45pt] (0.0, -0.35) -- (14.95, -0.35);
+  \node[anchor=north west, font=\fontsize{5.7pt}{7.2pt}\selectfont, text=black!65] at (0.0, -0.45)
+    {\sB{注：依据\hspace{1pt}Gioia\hspace{1pt}三级编码范式绘制，共纳管\hspace{1pt}42\hspace{1pt}份深度访谈转录稿（193\hspace{1pt}条编码段）。纯黑白灰印刷标准，零彩色装饰。}};
+\end{tikzpicture}
+\end{document}

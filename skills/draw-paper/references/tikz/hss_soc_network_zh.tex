@@ -1,0 +1,92 @@
+% 社会学/传播学：结构洞与桥接者社会网络图（纯黑白灰，14.6 cm）
+% Compile with: python skills/draw-paper/scripts/compile_tikz.py templates/hss-tikz-zh/hss_soc_network_zh.tex --engine lualatex --dpi 400 --pad 36
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[UTF8,fontset=none]{ctex}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+\setsansfont{TeX Gyre Termes}
+\setCJKmainfont[AutoFakeBold=2.2]{Noto Serif SC}
+\setCJKsansfont[AutoFakeBold=2.2]{Noto Sans SC}
+\usepackage{tikz_arrows}
+
+\newcommand{\hT}[1]{\textsf{\textbf{#1}}}
+\newcommand{\sB}[1]{\textrm{#1}}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm, y=1cm]
+  % Outer dashed cluster boundaries (Cluster A: Village Governance; Cluster B: Township & External)
+  \draw[black!45, line width=0.55pt, dashed] (2.45, 3.05) circle (2.35cm);
+  \node[anchor=south, font=\fontsize{6.6pt}{8pt}\selectfont, text=black!75] at (2.45, 5.45) {\hT{村内熟人网络团（密度\hspace{1pt}0.68）}};
+
+  \draw[black!45, line width=0.55pt, dashed] (11.15, 3.05) circle (2.35cm);
+  \node[anchor=south, font=\fontsize{6.6pt}{8pt}\selectfont, text=black!75] at (11.15, 5.45) {\hT{镇域行政与市场网络团（密度\hspace{1pt}0.54）}};
+
+  % Structural Hole subtle annotation in the open central zone
+  \node[font=\fontsize{6.0pt}{7.4pt}\selectfont, text=black!58, align=center] at (6.80, 5.20)
+    {\sB{结构洞边界}\\[-1pt]{\fontsize{5.3pt}{6.6pt}\selectfont\sB{（跨团桥接系数\hspace{1pt}0.82）}}};
+
+  % Nodes: diameter encodes betweenness centrality
+  % Focal Bridge Node (solid pure black)
+  \node[circle, fill=black!95, draw=black!95, minimum size=1.80cm, align=center,
+        text=white, font=\fontsize{6.6pt}{7.8pt}\selectfont] (bridge) at (6.80, 3.05)
+    {\hT{驻村书记}\\[1pt]{\fontsize{5.2pt}{6.2pt}\selectfont\sB{核心桥接者}}};
+
+  % Cluster A Nodes (Village)
+  \node[circle, fill=black!10, draw=black!85, line width=0.65pt, minimum size=1.35cm, align=center,
+        text=black!95, font=\fontsize{6.2pt}{7.4pt}\selectfont] (v1) at (3.25, 3.95) {\hT{村两委}};
+  \node[circle, fill=black!6, draw=black!75, line width=0.55pt, minimum size=1.20cm, align=center,
+        text=black!90, font=\fontsize{6.0pt}{7.2pt}\selectfont] (v2) at (1.50, 3.55) {\sB{乡贤理事}};
+  \node[circle, fill=white, draw=black!70, line width=0.5pt, minimum size=1.08cm, align=center,
+        text=black!88, font=\fontsize{5.9pt}{7.0pt}\selectfont] (v3) at (2.85, 1.95) {\sB{合作社}};
+  \node[circle, fill=white, draw=black!55, line width=0.45pt, minimum size=0.92cm, align=center,
+        text=black!78, font=\fontsize{5.6pt}{6.6pt}\selectfont] (v4) at (1.15, 2.05) {\sB{村民组长}};
+
+  % Cluster B Nodes (Township / External)
+  \node[circle, fill=black!10, draw=black!85, line width=0.65pt, minimum size=1.40cm, align=center,
+        text=black!95, font=\fontsize{6.2pt}{7.4pt}\selectfont] (t1) at (10.35, 3.95) {\hT{镇党委}};
+  \node[circle, fill=black!6, draw=black!75, line width=0.55pt, minimum size=1.18cm, align=center,
+        text=black!90, font=\fontsize{6.0pt}{7.2pt}\selectfont] (t2) at (12.15, 3.45) {\sB{农技中心}};
+  \node[circle, fill=white, draw=black!70, line width=0.5pt, minimum size=1.10cm, align=center,
+        text=black!88, font=\fontsize{5.9pt}{7.0pt}\selectfont] (t3) at (10.75, 1.95) {\sB{电商企业}};
+  \node[circle, fill=white, draw=black!55, line width=0.45pt, minimum size=0.94cm, align=center,
+        text=black!78, font=\fontsize{5.6pt}{6.6pt}\selectfont] (t4) at (12.40, 2.00) {\sB{金融机构}};
+
+  % Peripheral weak-tie control node at bottom
+  \node[circle, fill=white, draw=black!50, line width=0.45pt, dashed, minimum size=1.10cm, align=center,
+        text=black!68, font=\fontsize{5.5pt}{6.6pt}\selectfont] (p1) at (6.80, 0.85) {\sB{外围农户}\\[-1pt]{\fontsize{4.8pt}{5.6pt}\selectfont\sB{弱连接对照}}};
+
+  % Strong internal ties (Cluster A)
+  \draw[black!85, line width=1.15pt] (v1) -- (v2);
+  \draw[black!85, line width=1.15pt] (v1) -- (v3);
+  \draw[black!65, line width=0.65pt] (v2) -- (v4);
+  \draw[black!65, line width=0.65pt] (v3) -- (v4);
+  \draw[black!55, line width=0.50pt] (v2) -- (v3);
+
+  % Strong internal ties (Cluster B)
+  \draw[black!85, line width=1.15pt] (t1) -- (t2);
+  \draw[black!85, line width=1.15pt] (t1) -- (t3);
+  \draw[black!65, line width=0.65pt] (t2) -- (t4);
+  \draw[black!65, line width=0.65pt] (t3) -- (t4);
+
+  % High-strength bridging ties across structural hole (through 驻村书记)
+  \draw[black!95, line width=1.35pt] (bridge) -- (v1);
+  \draw[black!85, line width=1.00pt] (bridge) -- (v3);
+  \draw[black!95, line width=1.35pt] (bridge) -- (t1);
+  \draw[black!85, line width=1.00pt] (bridge) -- (t3);
+
+  % Weak peripheral ties (dotted)
+  \draw[black!52, line width=0.55pt, dashed] (bridge) -- (p1);
+  \draw[black!40, line width=0.45pt, dotted] (v3) -- (p1);
+  \draw[black!40, line width=0.45pt, dotted] (t3) -- (p1);
+
+  % Compact monochrome legend bar at bottom (two clean non-overlapping rows)
+  \draw[black!45, line width=0.45pt] (0.20, -0.02) -- (13.40, -0.02);
+  \draw[black!95, line width=1.35pt] (0.45, -0.34) -- (1.20, -0.34);
+  \node[anchor=west, font=\fontsize{5.7pt}{6.8pt}\selectfont, text=black!85] at (1.32, -0.34) {\sB{强桥接关系}};
+  \draw[black!65, line width=0.65pt] (4.35, -0.34) -- (5.10, -0.34);
+  \node[anchor=west, font=\fontsize{5.7pt}{6.8pt}\selectfont, text=black!85] at (5.22, -0.34) {\sB{常规内部连边}};
+  \draw[black!50, line width=0.50pt, dotted] (8.55, -0.34) -- (9.30, -0.34);
+  \node[anchor=west, font=\fontsize{5.7pt}{6.8pt}\selectfont, text=black!75] at (9.42, -0.34) {\sB{外围弱连接}};
+  \node[anchor=north west, font=\fontsize{5.5pt}{6.6pt}\selectfont, text=black!65] at (0.45, -0.58) {\sB{注：节点圆径与中介中心性成正比；实心黑节点示跨越结构洞的核心桥接者，底部虚线圆示弱连接对照组。}};
+\end{tikzpicture}
+\end{document}

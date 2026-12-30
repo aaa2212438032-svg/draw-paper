@@ -1,37 +1,49 @@
 ---
 name: draw-paper
-description: Lean all-discipline publication-grade paper figure skill (< 35 KB). Routes by discipline (AI/CS/Eng or Humanities & Social Sciences / CSSCI) and optimal tool (Gemini zero-text 3D + Python vectors, matplotlib/seaborn, or real LaTeX/TikZ).
+description: Orthogonal 4-Engine x 4-Theme publication figure system for STEM, CS conferences, and English/Chinese HSS top journals. Zero-card editorial design, JSON single-source themes, environment doctor, and automated hard-gate auditing.
 ---
-# draw-paper
+# draw-paper (`v2.1.0-engine-theme`)
 
-Unified, lightweight Agent Skill for top-journal publication figures.
+Orthogonal **Engine (how to draw) x Theme (journal visual skin)** publication figure system.
 
-## 1. Discipline & Tool Router
+## 1. Reading Budget & Scope
+- Per task, read **at most 3 spec files**: `SKILL.md` + **1** `engines/*.md` + `themes/presets.md`.
+- Machine-readable truth lives strictly in `references/themes.json` (synced via `scripts/sync_themes.py` into `references/themes.py` and `references/tikz/draw_paper_themes.tex`).
 
-Load **only one** matching discipline overlay before drawing:
+## 2. Four Global Anti-AI Iron Laws
+1. **No Title+Subtitle SaaS Cards**: Float geometry directly on pure `#FFFFFF`. Never draw rounded UI cards, colored callout banners, or text-in-a-box flowcharts with left/bottom accent stripes.
+2. **No Redundant Badges or Subtitles**: Omit decorative corner tags, redundant figure subtitles, and floating legend boxes when direct curve/node labeling works.
+3. **No `1./2./3.` Underlined Stage Banners**: Use spatial flow, hairline alignment, or subtle grayscale hierarchy instead of numbered PowerPoint stage headers.
+4. **Strict 1:1 Physical Print Width**: Create every figure at the target journal's exact mm/cm width (`themes.json`). Never shrink oversized canvases to fit.
 
-| Discipline | Overlay (read 1 only) | Optimal Tool by Figure Type | Default Style & Palette |
+## 3. Engine x Theme Routing & Legal Whitelist
+
+| Theme | Print Width | Visual Skin & Subpanels | Allowed Engines |
 | :--- | :--- | :--- | :--- |
-| **AI / CS / Engineering** (`Nature`, `Science`, `NMI`, `NeurIPS`, `IEEE`) | [references/ai-cs-eng.md](references/ai-cs-eng.md) | 3D mechanism: Gemini zero-text 3D + Python vector labels. Architecture/plots: `matplotlib`/`seaborn`. | `assets/nature_stem.mplstyle`, `NORDIC_STEM` |
-| **Humanities & Social Sciences / CSSCI** (`AER`, `QJE`, `AMJ`, `APSR`, `管理世界`, `社会学研究`, `历史研究`, `法学研究`, `心理学报`, `政治学研究`) | [references/hss-social-humanities.md](references/hss-social-humanities.md) | Empirical (`DID`/`RDD`/Forest/`Interflex`/Conjoint/Cohort): Python `matplotlib`. Mechanisms/DAG/MSEM/Gioia/Genealogy/Network/Dual-Process: LaTeX/TikZ (`lualatex`/`xelatex`/`pdflatex`). | `assets/hss_print.mplstyle`, `ACADEMIC_HSS` (EN) / pure grayscale (ZH), `assets/tikz_arrows.sty` |
+| `stem-nature` | 183 / 89 mm | 85/10/5 Nordic Slate & Terracotta, bold lowercase `a, b` | **Engine 1, 2, 3, 4** |
+| `cs-conf` | 175 / 85 mm | Cool slate-blue + warm orange/teal accent, `(a), (b)` | **Engine 1, 2, 3** (no Engine 4 unless Nature/Science subjournal) |
+| `hss-en` | 16.0 / 8.5 cm | Termes/Times serif, academic navy/grayscale + single accent | **Engine 2, 3** (no Engine 4) |
+| `hss-zh` | 13.5-15.5 cm | Noto Serif/Sans CJK SC + Termes, **pure monochrome grayscale**, `（a）,（b）` | **Engine 2, 3 ONLY** (strictly NO Engine 4, NO color/AI blue) |
 
-Always check `assets/journal_profiles.json` for exact 1:1 physical column width and minimum print font size.
+**Engines (`engines/*.md`)**:
+- **Engine 1** (`engines/svg-cs-architecture.md`): Pure PyCairo native SVG/PDF/PNG for CS/AI zero-box architectures.
+- **Engine 2** (`engines/tikz-hss-and-math.md`): Pure LaTeX + TikZ for HSS mechanisms, DAGs, MSEM, Gioia, genealogy, networks, and math-heavy schematics.
+- **Engine 3** (`engines/py-statistical-plots.md`): Python Matplotlib/Seaborn for all numerical/statistical plots (strictly forbidden for conceptual architectures).
+- **Engine 4** (`engines/hybrid-3d-matte.md`): 100% zero-text 3D matte base + Python vector callout overlay.
 
-## 2. Universal Iron Laws
+## 4. Tie-Breaker Arbitration (4 Rules for Borderline Figures)
+1. **Numerical axes, error bars, CIs, or regression coefficients** -> MUST use **Engine 3** (never hand-draw data axes in SVG/TikZ).
+2. **Dense math notation, strict orthogonal routing, or Chinese academic typography** -> MUST use **Engine 2** (TikZ).
+3. **Tensor slices, routers, 2.5D FFN blocks, or Figma/Illustrator-editable CS/AI schematics** -> MUST use **Engine 1** (PyCairo SVG).
+4. **Mixed architecture + empirical composite** -> NEVER force into one engine. Split panels (`a` in Engine 1/2, `b` in Engine 3), assemble at exact physical width in one outer Python compositor, and stamp ALL panel labels (`a, b` / `（a）,（b）`) in that compositor to eliminate baseline/size drift.
 
-1. **Zero Card / Zero UI Chrome**: Float visuals directly on pure `#FFFFFF`. Never wrap figures in rounded SaaS cards, dark banner headers, or box-and-arrow text rectangles.
-2. **Physical 1:1 Column Width**: Create canvas at the exact journal column width (cm/in). Never shrink oversized figures to fit.
-3. **Color Restraint & Lock**: Lock entity-to-color mapping across all panels. Never use rainbow/jet, neon, or direct red-green pairs. Chinese HSS top-journal figures default to pure grayscale (black/gray/white).
-4. **Gemini Role Boundary**: Use Gemini strictly as (a) **art director** (critique code-rendered PNGs and feed refinements back into code) and (b) **zero-text 3D base generator** on solid `#FFFFFF`. Never let image generation render data plots or text labels.
-5. **High-DPI & Vector First**: Export `400 dpi` PNG (minimum `350 dpi` for STEM) plus editable SVG/PDF.
-6. **Mandatory Pre-Delivery Audit**:
-   - Run `python scripts/audit_figure.py <img.png> --journal <key> --mode <single|double>`.
-   - Visually inspect every rendered PNG at high resolution for overlaps, clipped data, pointer accuracy, and unobstructed error bars. Fix before delivery.
+## 5. Environment Doctor & Graceful Degradation
+Run `python skills/draw-paper/scripts/doctor.py` before large builds:
+- Missing `lualatex`: English TikZ degrades cleanly to `pdflatex`; Chinese statistical plots route directly to **Engine 3** (Matplotlib with `Noto Serif/Sans CJK SC` + `STIXGeneral`). Never emit tofu glyphs (`□`).
+- Missing `pycairo`: Degrade Engine 1 pure-vector CS architectures to Matplotlib `PathPatch` SVG export using `references/themes.py` (preserving exact theme tokens).
+- Missing `pdftocairo`: Emit vector PDF and report Poppler install command from `doctor.py`.
 
-## 3. Scripts & Assets
-
-- `scripts/compile_tikz.py`: Compile `.tex` (`lualatex`/`xelatex`/`pdflatex`) -> `pdftocairo -png -r 400` -> PIL tight trim -> print cm readout.
-- `scripts/audit_figure.py`: Verify DPI, physical column width, edge whiteness, and grayscale contrast.
-- `assets/palettes.py`: `NORDIC_STEM`, `ACADEMIC_HSS`, and curated colormaps.
-- `assets/tikz_arrows.sty`: Unified `Triangle` arrows + `\vblockarrow` / `\hblockarrow` polygons.
-- `assets/journal_profiles.json`: Machine-readable widths and font minimums.
+## 6. Hard Audit Gate & Mandatory Visual Review
+Before delivery:
+1. Run `python skills/draw-paper/scripts/audit_figures.py <dir_or_png> --theme <theme> [--log <compile.log>]` and ensure **100% PASS** (physical width `<= +/-0.3 cm`, DPI `>= 350` or `== 400` for `hss-zh`, grayscale purity `<= 3` for `hss-zh`, zero `2px` edge clipping, clean `#FFFFFF` border, zero `Missing character`/`Glyph missing`/`Overfull \hbox >10pt`).
+2. Visually inspect every output PNG at high resolution: verify zero overlapping text, exact pointer contact, unobstructed error bars, and clean whitespace.

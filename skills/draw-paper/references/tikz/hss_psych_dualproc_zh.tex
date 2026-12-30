@@ -1,0 +1,76 @@
+% 心理学/认知科学：全正交双加工抑制控制架构图（纯黑白灰，14.8 cm）
+% Compile with: python skills/draw-paper/scripts/compile_tikz.py templates/hss-tikz-zh/hss_psych_dualproc_zh.tex --engine lualatex --dpi 400 --pad 36
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[UTF8,fontset=none]{ctex}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+\setsansfont{TeX Gyre Termes}
+\setCJKmainfont[AutoFakeBold=2.2]{Noto Serif SC}
+\setCJKsansfont[AutoFakeBold=2.2]{Noto Sans SC}
+\usepackage{tikz_arrows}
+
+\newcommand{\hT}[1]{\textsf{\textbf{#1}}}
+\newcommand{\sB}[1]{\textrm{#1}}
+
+\begin{document}
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  pBox/.style={
+    rectangle, draw=black!85, line width=0.60pt, fill=white,
+    text width=2.85cm, minimum height=1.22cm, inner xsep=4pt, inner ysep=4pt,
+    align=center, font=\fontsize{6.2pt}{7.8pt}\selectfont, text=black!95
+  },
+  pBoxGray/.style={
+    rectangle, draw=black!95, line width=0.72pt, fill=black!6,
+    text width=3.35cm, minimum height=1.30cm, inner xsep=4pt, inner ysep=4pt,
+    align=center, font=\fontsize{6.2pt}{7.8pt}\selectfont, text=black!95
+  },
+  aAct/.style={-{Triangle[length=2.1mm, width=1.4mm]}, draw=black!90, line width=0.65pt},
+  aInh/.style={-{Bar[width=2.6mm, line width=1.0pt]}, draw=black!95, line width=0.80pt},
+  aFb/.style={-{Triangle[length=2.0mm, width=1.3mm]}, draw=black!65, line width=0.58pt, dashed}
+]
+  % Input stimulus
+  \node[pBox, text width=2.20cm] (stim) at (1.15, 2.55) {\hT{冲突刺激输入}\\[2pt]\sB{语义与线索竞争\\（如\hspace{1pt}Stroop\hspace{1pt}任务）}};
+
+  % Upper Pathway: System 2 (Controlled, Analytical)
+  \node[pBoxGray] (sys2) at (5.65, 3.85) {\hT{系统\hspace{1pt}2：控制性加工}\\[2pt]\sB{前额叶执行控制与工作记忆\\（低速、高耗能、规则导向）}};
+
+  % Lower Pathway: System 1 (Automatic, Heuristic)
+  \node[pBox] (sys1) at (5.65, 1.25) {\hT{系统\hspace{1pt}1：自动化加工}\\[2pt]\sB{启发式联想与优势反应\\（高速、低耗能、直觉驱动）}};
+
+  % Conflict monitor / response gate
+  \node[pBox, text width=2.55cm] (mon) at (10.10, 2.55) {\hT{冲突监测与仲裁}\\[2pt]\sB{前扣带回误差评估\\反应阈值动态调节}};
+
+  % Behavioral output
+  \node[pBox, double, double distance=1.2pt, draw=black!95, text width=2.15cm] (resp) at (13.65, 2.55) {\hT{最终行为输出}\\[2pt]\sB{抑制后正确反应\\（RT\hspace{1pt}/\hspace{1pt}ACC）}};
+
+  % Purely orthogonal branching (ZERO sloped CJK text)
+  \draw[aAct] (stim.east) -- (2.95, 2.55) |- (sys2.west);
+  \node[fill=white, inner sep=1.2pt, font=\fontsize{5.6pt}{6.6pt}\selectfont, text=black!85] at (3.45, 4.18) {\sB{规则提取}};
+
+  \draw[aAct] (2.95, 2.55) |- (sys1.west);
+  \node[fill=white, inner sep=1.2pt, font=\fontsize{5.6pt}{6.6pt}\selectfont, text=black!85] at (3.45, 0.92) {\sB{直觉激活}};
+
+  % Blunt T-bar top-down inhibition override (horizontal upright label)
+  \draw[aInh] (sys2.south) -- node[fill=white, inner sep=1.8pt, font=\fontsize{5.9pt}{7.0pt}\selectfont, text=black!95]{\hT{自上而下抑制覆写}} (sys1.north);
+
+  % Orthogonal convergence to conflict monitor
+  \draw[aAct] (sys2.east) -| (mon.north);
+  \node[anchor=west, font=\fontsize{5.6pt}{6.6pt}\selectfont, text=black!80] at (7.65, 4.14) {\sB{目标表征}};
+  \draw[aAct] (sys1.east) -| (mon.south);
+  \node[anchor=west, font=\fontsize{5.6pt}{6.6pt}\selectfont, text=black!80] at (7.65, 0.96) {\sB{优势冲动}};
+
+  % Output connector
+  \draw[aAct] (mon.east) -- (resp.west);
+
+  % Strictly orthogonal metacognitive error feedback loop (zero diagonal slants)
+  \draw[aFb] (mon.south) -- (10.10, 0.08) -- (5.65, 0.08) -- (sys1.south);
+  \draw[aFb] (5.65, 0.08) -- (3.25, 0.08) -- (3.25, 4.92) -- (5.65, 4.92) -- (sys2.north);
+  \node[fill=white, inner sep=1.6pt, font=\fontsize{5.7pt}{6.8pt}\selectfont, text=black!72] at (7.95, 0.08) {\sB{元认知误差反馈回路（动态上调控制权重）}};
+
+  % Legend line
+  \draw[black!45, line width=0.45pt] (0.0, -0.45) -- (14.75, -0.45);
+  \node[anchor=north west, font=\fontsize{5.5pt}{6.8pt}\selectfont, text=black!65] at (0.0, -0.55)
+    {\sB{图例：实线箭头\hspace{1pt}=\hspace{1pt}信息激活与传递；钝头\hspace{1pt}T\hspace{1pt}型\hspace{1pt}=\hspace{1pt}抑制覆写；虚线箭头\hspace{1pt}=\hspace{1pt}元认知反馈。全图零斜排汉字、纯黑白灰阶。}};
+\end{tikzpicture}
+\end{document}

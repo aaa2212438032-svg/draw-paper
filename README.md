@@ -79,31 +79,29 @@ draw-paper/
 ├── LICENSE
 ├── .gitignore
 ├── skills/
-│   └── draw-paper/
-│       ├── SKILL.md
-│       ├── references/
-│       │   ├── ai-cs-eng.md
-│       │   └── hss-social-humanities.md
-│       ├── assets/
-│       │   ├── tikz_arrows.sty
-│       │   ├── palettes.py
-│       │   ├── nature_stem.mplstyle
-│       │   ├── hss_print.mplstyle
-│       │   └── journal_profiles.json
-│       └── scripts/
-│           ├── compile_tikz.py
-│           └── audit_figure.py
+│   └── draw-paper/                           # Orthogonal 4 Engines x 4 Themes (Core .md = 13.3 KB)
+│       ├── SKILL.md                          # Global Anti-AI laws, Whitelist, Tie-Breaker & Audit Gate
+│       ├── engines/
+│       │   ├── svg-cs-architecture.md        # Engine 1: PyCairo native SVG/PDF/PNG
+│       │   ├── tikz-hss-and-math.md          # Engine 2: Pure LaTeX + TikZ
+│       │   ├── py-statistical-plots.md       # Engine 3: Python Matplotlib/Seaborn
+│       │   └── hybrid-3d-matte.md            # Engine 4: Zero-text 3D matte + vector callouts
+│       ├── themes/
+│       │   └── presets.md                    # 4 themes: stem-nature / cs-conf / hss-en / hss-zh
+│       ├── scripts/
+│       │   ├── doctor.py                     # 4-engine & font probe
+│       │   ├── sync_themes.py                # themes.json -> themes.py & draw_paper_themes.tex (--check)
+│       │   ├── audit_figures.py              # Hard-gate auditor (width/DPI/grayscale/2px clip/logs)
+│       │   └── compile_tikz.py               # LaTeX + pdftocairo 400 DPI tight-trim compiler
+│       └── references/
+│           ├── themes.json                   # Single Source of Truth
+│           ├── themes.py                     # [Auto-generated]
+│           ├── svg/cs_moe_arch_primitives.py
+│           ├── stats/empirical_did_rdd_forest_mod.py
+│           └── tikz/ (draw_paper_themes.tex + 12 verified .tex templates)
 ├── templates/
-│   ├── stem/
-│   ├── hss-tikz-en/
-│   ├── hss-tikz-zh/
-│   └── hss-empirical/
 ├── gallery/
-│   ├── stem/
-│   └── hss/
-└── .github/
-    └── workflows/
-        └── validate-repo.yml
+└── .github/workflows/validate-repo.yml
 ```
 
 ## License
