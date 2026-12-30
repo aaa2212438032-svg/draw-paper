@@ -8,7 +8,7 @@ import os
 import re
 import sys
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 THEMES_JSON = os.path.abspath(os.path.join(SCRIPT_DIR, "..", "references", "themes.json"))
@@ -39,7 +39,8 @@ def audit_log(log_path: str) -> list[str]:
 
 
 def audit_one_png(png_path: str, theme_name: str, expected_cm: float | None = None,
-                  tol_cm: float = 0.30, check_hybrid_vignette: bool = False) -> tuple[bool, list[str], str]:
+                  tol_cm: float = 0.30, check_hybrid_vignette: bool = False,
+                  emit_squint: bool = False) -> tuple[bool, list[str], str]:
     themes = load_themes()
     if theme_name not in themes:
         return False, [f"Unknown theme '{theme_name}'"], ""
@@ -102,6 +103,14 @@ def audit_one_png(png_path: str, theme_name: str, expected_cm: float | None = No
         if vignette_px > 0:
             errs.append(f"Gray vignette residue: {vignette_px} pixel(s) < 252 in outer 4px")
 
+    if emit_squint:
+        radius = max(8, round(w_px * 0.0055))
+        squint_img = img.filter(ImageFilter.GaussianBlur(radius=radius))
+        stem, _ = os.path.splitext(png_path)
+        squint_path = f"{stem}_squint.png"
+        squint_img.save(squint_path, dpi=(dpi_x or 400, dpi_y or 400))
+        print(f"  [SQUINT] Saved {os.path.basename(squint_path)} (GaussianBlur radius={radius}px)")
+
     summary = (f"{os.path.basename(png_path):<38} | {w_cm:5.2f}x{h_cm:5.2f} cm | "
                f"{dpi_x:3d} DPI | chroma={max_chroma:3d} | clip2px={clipped_px}")
     return (len(errs) == 0), errs, summary
@@ -115,16 +124,19 @@ def main() -> int:
     parser.add_argument("--tol", type=float, default=0.30, help="Width tolerance in cm (default: 0.30)")
     parser.add_argument("--log", default=None, help="Optional TeX compile .log file to inspect")
     parser.add_argument("--hybrid-vignette", action="store_true", help="Enforce strict outer 4px #FFFFFF check")
+    parser.add_argument("--squint", action="store_true", help="Export *_squint.png Gaussian blur for 3-second hierarchy test")
     args = parser.parse_args()
 
     pngs = [args.target] if os.path.isfile(args.target) else sorted(glob.glob(os.path.join(args.target, "*.png")))
+    pngs = [p for p in pngs if not p.endswith("_squint.png")]
     if not pngs:
         print(f"FAIL: No PNG files found at {args.target}", file=sys.stderr)
         return 1
 
     all_ok = True
     for p in pngs:
-        ok, errs, summary = audit_one_png(p, args.theme, args.expected_cm, args.tol, args.hybrid_vignette)
+        ok, errs, summary = audit_one_png(p, args.theme, args.expected_cm, args.tol,
+                                          args.hybrid_vignette, args.squint)
         tag = "PASS" if ok else "FAIL"
         print(f"[{tag}] {summary}")
         for e in errs:
